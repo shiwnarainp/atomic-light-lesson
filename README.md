@@ -24,7 +24,6 @@ A 10-minute interactive simulation for 10th-grade New York State Regents Chemist
 
 ## Teacher tools
 
-- **Teacher key** button (in the stage bar): checkpoint answers, this student's random order of mystery elements, the mastery key (1-B, 2-A, 3-C, 4-B, 5-A), a hydrogen transition table, and **Reset the entire activity**.
 - **Optional sound effects:** off by default, with a toggle.
 - **Accessibility:** support levels, a glossary (13 terms), read aloud, reduced motion, themes and keyboard access.
 - **PRINT:** a report including the time on task and the scores.
