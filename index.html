@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Atomic Light Lesson</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500;700&display=swap">
+<style>
+/* Atomic Light Lesson: hydrogen Bohr levels (En = -13.6 eV/n^2, lambda = hc/dE), bright-line spectra, H/He/Ne reference lines (NIST); module rail on top; large digit buttons (significant = solid fill + underline, not significant = dashed outline + dimmed: shape, not only color); exact decimal arithmetic; each station pairs an interactive model (left) with tasks (right), stacking on narrow screens. Dark navy palette on bare :root; light via prefers-color-scheme (Auto) or data-theme="light"; header toggle cycles Auto/Light/Dark. Particle colors: protons red, neutrons blue, electrons grey. Atom status rings: green = complete outer shell, amber dashed = needs more shared pairs, red = too many shared pairs (always with a text label). */
+:root{
+  color-scheme:dark;
+  --bg:#0b1020; --bg2:#10172b; --panel:#141c33; --panel2:#1a2440; --ink:#e9edf8; --muted:#9ba6c4; --line:#2a3657;
+  --accent:#f0abfc; --accent-ink:#2e0a33; --glow:rgba(240,171,252,.2); --pt:#5eead4; --water:rgba(125,211,252,.35); --pos:#ffb547; --neg:#c4a3ff; --dens:#d6dbe6;
+  --pro:#ff5a5f; --neu:#4f8dff; --ele:#c9d1dd;
+  --cat:#ffb547; --cat-soft:rgba(255,181,71,.16); --an:#c4a3ff; --an-soft:rgba(196,163,255,.16);
+  --ok:#5fdc8f; --ok-soft:#12321f; --no:#ff7b7b; --no-soft:#3b1b20; --warn-soft:#3a2e12;
+  --bg-glow:#1d2a55; --stage-hi:#1a2446; --bulb:#ffe066;
+  --particle-edge:#0b1020; --shadow:rgba(0,0,0,.4);
+  --display:"Red Hat Display",ui-sans-serif,system-ui,sans-serif;
+  --body:"Red Hat Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+    --accent:#a21caf; --accent-ink:#ffffff; --glow:rgba(162,28,175,.12); --pt:#0d9488; --water:rgba(3,105,161,.22); --pos:#a35a00; --neg:#6a3fc8; --dens:#3a4058;
+    --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+    --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+    --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+    --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+    --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+  --accent:#a21caf; --accent-ink:#ffffff; --glow:rgba(162,28,175,.12); --pt:#0d9488; --water:rgba(3,105,161,.22); --pos:#a35a00; --neg:#6a3fc8; --dens:#3a4058;
+  --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+  --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+  --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+  --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+  --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:radial-gradient(900px 500px at 80% -10%,var(--bg-glow) 0%,transparent 60%),var(--bg);background-color:var(--bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.4vw,3rem);font-weight:900;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:900}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;line-height:1.2}
+.btn:hover{box-shadow:0 0 0 4px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.ghost[aria-pressed="true"]{border-color:var(--accent);background:var(--glow)}
+.btn.sm{padding:5px 10px;font-size:.86rem}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:14px}
+select,input[type=text],input:not([type]){background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+input[type=text],input:not([type]){font-family:var(--mono);font-size:1rem;width:100%}
+input.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+input.no{border-color:var(--no);background:var(--no-soft)}
+input:disabled{opacity:1}
+input[type=range]{accent-color:var(--accent);width:100%}
+textarea{width:100%;min-height:150px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:.84rem;color:var(--ink)}
+.top{padding-block:24px 4px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top .sub{color:var(--muted);max-width:60ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.goals{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:10px 16px}
+.goals summary{cursor:pointer;font-weight:700}
+.goals .g{display:grid;gap:10px;margin-top:10px;max-width:80ch}
+.goals ol{margin:4px 0 0;padding-left:22px}
+.rail{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.rail button{flex:none;display:grid;gap:1px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:118px}
+.rail .n{font-family:var(--mono);font-size:.7rem;color:var(--muted)} .rail .t{font-weight:700;font-size:.92rem}
+.rail button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.rail button.done .n{color:var(--ok)}
+.progress{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.progress .bar{flex:1 1 220px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok))}
+.progress .lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+main section{display:grid;gap:18px;margin-top:22px}
+.shead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.shead .t{display:grid;gap:6px;max-width:74ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.alt{background:var(--panel2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+@media (max-width:880px){.grid2,.wide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--accent);background:var(--bg2);padding:10px 14px;border-radius:0 8px 8px 0}
+.note.mis{border-left-color:var(--no)} .note.ok{border-left-color:var(--ok)}
+.brief{border:1px solid var(--accent);background:linear-gradient(135deg,var(--glow),transparent 70%);border-radius:var(--r);padding:14px 18px;display:grid;gap:6px}
+.keyidea{border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;font-size:.94rem}
+.fb{min-height:1.4em;font-weight:700}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+.hint{background:var(--warn-soft);padding:8px 12px;border-radius:8px}
+.badge{display:inline-block;font-family:var(--mono);font-size:.74rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .badge.no{background:var(--no-soft);color:var(--no);border-color:transparent}
+.starter{font-size:.88rem;color:var(--muted);font-style:italic}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+thead th{background:var(--panel2)}
+td input{max-width:120px;margin:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.dot.p{background:var(--pro)} .dot.n{background:var(--neu)} .dot.e{background:var(--ele)}
+.caption{font-size:.83rem;color:var(--muted)}
+.stage{background:radial-gradient(circle at 50% 46%,var(--stage-hi),var(--bg2) 72%);border:1px solid var(--line);border-radius:var(--r);padding:6px;min-width:0}
+svg text{font-family:var(--mono),monospace}
+.fields .fld{align-content:end}
+.readout{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ro{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:2px}
+.ro span{font-size:.76rem;color:var(--muted)} .ro b{font-family:var(--mono);font-size:1.15rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fld{display:grid;gap:4px;font-size:.84rem;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;font-size:.88rem}
+.chips button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+fieldset.mc{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:grid;gap:6px;margin:0;min-width:0}
+fieldset.mc legend{font-weight:700;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--panel2)}
+.opt input{margin-top:5px;accent-color:var(--accent);flex:none}
+.big{font-family:var(--mono);font-size:1.6rem;font-weight:700}
+.eq{font-family:var(--mono);font-size:1.02rem}
+.term{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline dotted;cursor:help;font:inherit}
+.tip{position:absolute;z-index:30;max-width:280px;background:var(--panel2);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:.88rem;box-shadow:0 10px 30px var(--shadow)}
+.mini{display:grid;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:320px}
+.fq{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 16px;display:grid;gap:10px;min-width:0}
+.fq.ok{border-color:var(--ok)} .fq.no{border-color:var(--no)}
+.fq .qh{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.fq .qn{font-family:var(--mono);color:var(--accent);font-weight:700}
+.fq .exp{background:var(--no-soft);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.scoreline{font-family:var(--display);font-size:2.2rem;font-weight:900}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchips button{width:40px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-family:var(--mono);font-weight:700}
+.qchips button.ok{color:var(--ok);border-color:var(--ok)} .qchips button.no{color:var(--no);border-color:var(--no)}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.ptable{display:grid;grid-template-columns:repeat(8,minmax(38px,1fr));gap:5px;max-width:540px}
+.ptable .gh{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-align:center;align-self:end}
+.elb{border:1px solid var(--line);border-top-width:5px;background:var(--panel2);border-radius:8px;padding:3px 2px;display:grid;justify-items:center;cursor:pointer;min-height:50px;line-height:1.1}
+.elb .z{font-family:var(--mono);font-size:.62rem;color:var(--muted)} .elb .s{font-family:var(--display);font-weight:900;font-size:1.05rem}
+.elb.metal{border-top-color:var(--cat)} .elb.nonmetal{border-top-color:var(--an)} .elb.noble{border-top-color:var(--muted)} .elb.metalloid{border-top-color:var(--ok)}
+.elb[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
+.elb.seen .z::after{content:" •";color:var(--accent)}
+.gap{visibility:hidden}
+.keyrow{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.keyrow i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:5px;vertical-align:2px}
+svg.atom{width:100%;max-width:330px;height:auto;display:block;margin:auto}
+svg.lewis{width:150px;height:auto;display:block}
+svg.big{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+svg.big .mv{cursor:grab}
+svg.big .mv:focus{outline:none} svg.big .mv:focus circle,svg.big .tgt:focus .ring{stroke:var(--accent);stroke-width:4}
+svg.big .tgt{cursor:pointer} svg.big .tgt:focus{outline:none}
+.sel circle{stroke:var(--accent)!important;stroke-width:4!important}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.ion{display:inline-grid;place-items:center;min-width:58px;height:58px;padding:0 6px;border-radius:30px;font-family:var(--mono);font-weight:700;font-size:1.02rem;border:3px solid;background:var(--panel2);color:var(--ink);cursor:grab;line-height:1}
+.ion small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);margin-top:2px}
+.ion.cat{border-color:var(--cat);background:var(--cat-soft)} .ion.an{border-color:var(--an);background:var(--an-soft)}
+.ion[aria-pressed="true"]{box-shadow:0 0 0 4px var(--glow)}
+.ion.sm{min-width:44px;height:44px;font-size:.86rem;cursor:default}
+.zone{border:2px dashed var(--line);border-radius:12px;min-height:120px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:center}
+.zone.over{border-color:var(--accent);background:var(--glow)}
+.zone .ph{color:var(--muted);font-size:.9rem}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.counter{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.counter .cb{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-weight:900;font-size:1.1rem;cursor:pointer}
+.counter .cb:disabled{opacity:.4;cursor:not-allowed}
+.counter b{font-family:var(--mono);font-size:1.4rem;min-width:1.4em;text-align:center}
+.netbox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.net{font-family:var(--display);font-size:2.3rem;font-weight:900;line-height:1}
+.net.zero{color:var(--ok)} .net.off{color:var(--no)}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:.84rem}
+.steps4 span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--muted)}
+.steps4 span.ok{border-color:var(--ok);color:var(--ok)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:.84rem}
+.tchips button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.tchips button.ok{color:var(--ok);border-color:var(--ok)}
+.condgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.condgrid{grid-template-columns:minmax(0,1fr)}}
+.cond{border:1px solid var(--line);background:var(--panel2);border-radius:var(--r);padding:12px;display:grid;gap:8px;align-content:start}
+.cond.ok{border-color:var(--ok)} .cond.no{border-color:var(--no)}
+.cond svg{width:100%;height:auto;display:block}
+@keyframes drift{0%{transform:translate(0,0)}33%{transform:translate(7px,-5px)}66%{transform:translate(-6px,4px)}100%{transform:translate(4px,6px)}}
+.mob{animation:drift 2.2s ease-in-out infinite alternate;transform-box:fill-box}
+.shiftg{transition:transform .9s ease}
+.glosspanel{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+.glossterms{display:flex;flex-wrap:wrap;gap:6px}
+.glossterms button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:.86rem}
+.glossterms button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.glossdef{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border-radius:10px;padding:10px 14px}
+.m2t th,.m2t td{padding:4px 5px;font-size:.88rem}
+.m2t td input{max-width:58px;padding:5px 6px}
+.m2t select{padding:5px 4px}
+.fq>.btn,.fq>div>.btn{justify-self:start}
+.formula{font-family:var(--mono);font-size:1.5rem;font-weight:700}
+body.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mbank{display:flex;flex-wrap:wrap;gap:8px}
+.mbank button{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);cursor:grab;font-family:var(--display);font-weight:900;font-size:1.2rem;line-height:1}
+.mbank button small{font-family:var(--mono);font-size:.6rem;font-weight:500;color:var(--muted)}
+.mbank button:hover{border-color:var(--accent)}
+svg.big .atm{cursor:grab} svg.big .bh{cursor:pointer}
+svg.big .atm:focus,svg.big .bh:focus{outline:none} svg.big .atm:focus .fr,svg.big .bh:focus .fr{stroke:var(--accent);stroke-width:3}
+.alist{display:grid;gap:4px;font-size:.88rem}
+.alist div{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;background:var(--bg2)}
+.alist .ok{color:var(--ok)} .alist .under{color:var(--cat)} .alist .over{color:var(--no)}
+.sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--bg2)}
+.sortrow.ok{outline:2px solid var(--ok)} .sortrow.no{outline:2px solid var(--no)}
+.mpbar{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font-size:.88rem}
+.mpbar .tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.mpbar .tr i{display:block;height:100%;border-radius:7px}
+.optsvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.optsvg label{border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:4px;justify-items:center;cursor:pointer;background:var(--panel2)}
+.optsvg label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.optsvg svg{width:100%;max-width:170px;height:auto}
+.enb{background:color-mix(in srgb,var(--accent) calc(var(--enx) * 60%),var(--panel2))}
+.tok{border:2px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 12px;font-family:var(--mono);font-weight:700;font-size:1.15rem;cursor:grab}
+.tok[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+svg.big .dz{cursor:pointer} svg.big .dz:focus{outline:none} svg.big .dz:focus circle{stroke:var(--accent);stroke-width:4}
+@keyframes shift{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@media print{.tools,.rail,.progress,.goals,#aSubmit,#retry,#printB{display:none!important}}
+.digits{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;margin:4px 0}
+.dg{min-width:44px;height:58px;border:2px solid var(--line);background:var(--panel2);border-radius:10px;font-family:var(--mono);font-size:1.9rem;font-weight:700;color:var(--ink);cursor:pointer;position:relative;line-height:1}
+.dg.sign{border:0;background:none;display:inline-grid;place-items:center;cursor:default}
+.dg[aria-pressed="true"]{border-color:var(--accent);background:var(--glow);box-shadow:0 0 0 3px var(--glow)}
+.dg.is-sig{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+.dg.is-not{opacity:.45;border-style:dashed;background:transparent}
+.dg:disabled{cursor:default}
+.dg.m-first{outline:3px solid var(--ok);outline-offset:2px}
+.dg.m-kept{background:var(--glow)}
+.dg.m-last{background:var(--accent);color:var(--accent-ink);border:3px solid var(--ink)}
+.dg.m-next{border:3px dashed var(--pos);background:var(--warn-soft)}
+.dg.m-last::after{content:"last kept";position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;font-size:.6rem;font-family:var(--body);white-space:nowrap;color:var(--ink);opacity:.9}
+.dg.m-next::after{content:"decider";position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;font-size:.6rem;font-family:var(--body);white-space:nowrap;color:var(--ink)}
+.dtask{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;margin-top:8px}
+.dtask.done{border-color:var(--ok)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.bignum{font-family:var(--mono);font-size:2rem;font-weight:700;letter-spacing:.06em;margin-right:24px}
+.ambz{display:inline-block;border:2px dashed var(--muted);border-radius:6px;padding:0 3px;margin:0 1px;opacity:.75}
+.steplist{margin:14px 0 0;padding-left:22px;display:grid;gap:4px}
+.upbadge{display:inline-block;background:var(--ok);color:var(--particle-edge);font-weight:900;border-radius:6px;padding:0 6px}
+.okcard{border-color:var(--ok)!important}
+.cols{font-family:var(--mono);font-size:1.35rem;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-grid;gap:2px;justify-self:start}
+.crow{display:flex}.crow.res{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px}
+.cop{width:1.4em;color:var(--muted)}
+.cc{width:.9em;text-align:center}.cc.dot{width:.5em}
+.cc.hit{background:var(--accent);color:var(--accent-ink);border-radius:4px}
+.cc.beyond{opacity:.35;text-decoration:line-through}
+.tbl4{border-collapse:collapse;font-size:.92rem;justify-self:start}.tbl4 th,.tbl4 td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}.tbl4 th.eq{font-family:var(--mono);font-size:1.05rem}.tbl4 select{min-width:64px}.tbl4 select.no{border-color:var(--no);outline:2px solid var(--no)}
+.prem{background:var(--bg2);border-radius:8px;padding:8px 10px;margin-top:8px;display:grid;gap:2px}
+.sortrow .chips button{font-size:.8rem}
+.calcpanel{position:fixed;right:16px;bottom:16px;width:320px;max-height:calc(100vh - 32px);overflow:auto;z-index:40;background:var(--panel);border:1px solid var(--accent);border-radius:14px;box-shadow:0 18px 50px var(--shadow,rgba(0,0,0,.4));padding:12px;display:grid;gap:8px}
+.calcpanel>*{min-width:0}
+@media (max-width:560px){.calcpanel{left:8px;right:8px;width:auto;max-width:calc(100vw - 16px);bottom:8px;max-height:70vh}.calcout{font-size:1.35rem}.ck{height:40px}}
+.calcin{font-family:var(--mono);font-size:1.05rem;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.calcout{font-family:var(--mono);font-size:1.7rem;font-weight:700;text-align:right;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:2.2em;overflow-x:auto;white-space:nowrap}
+.calcout.err{color:var(--no);font-size:1rem}
+.calckeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ck{height:44px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:1.05rem;cursor:pointer}
+.ck:hover{border-color:var(--accent)}.ck.op{color:var(--accent)}.ck.eq{grid-column:span 2;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.calchist{display:grid;gap:4px;max-height:150px;overflow:auto}
+.ch{display:flex;justify-content:space-between;gap:8px;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-family:var(--mono);font-size:.82rem;color:var(--ink);cursor:pointer}
+.ch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch b{white-space:nowrap}
+@media print{#printReport button.dg{display:inline-grid!important;place-items:center}#printReport .dg.is-sig{background:#ddd!important;color:#000!important}}
+.labpanel{background:radial-gradient(circle at 30% 20%,#141a33,#070a14 70%);color:#e2e8f0;border:1px solid #1e293b;border-radius:16px;padding:12px;margin:10px 0}
+.labpanel h3,.labpanel b{color:#f8fafc}.labpanel .small{color:#cbd5e1}.labpanel .muted{color:#94a3b8!important}
+.labpanel .btn.ghost{color:#e2e8f0;border-color:#475569;background:transparent}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px}
+.stages{display:flex;gap:4px;flex-wrap:wrap}.stg{display:flex;gap:6px;align-items:center;border:1px solid #334155;background:#0f172a;color:#cbd5e1;border-radius:999px;padding:4px 12px 4px 4px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.stg span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1e293b;font-size:.75rem}.stg.on{border-color:#f0abfc;color:#fff;box-shadow:0 0 0 2px rgba(240,171,252,.25)}.stg.on span{background:#a21caf}.stg.done{border-color:#22c55e}.stg.done span{background:#15803d}
+.clockbox{display:grid;gap:3px;min-width:150px}.clk{font-family:var(--mono);font-weight:800;font-size:.9rem}.tbar{height:6px;border-radius:4px;background:#1e293b;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#f0abfc)}
+.keyp{border:2px dashed var(--accent)!important}
+.lab1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1fr);gap:12px;align-items:start}
+.lab2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px;align-items:start}
+.atomsvg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}.levsvg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
+.orbit{stroke:#334155;stroke-width:1.6;cursor:pointer}.orbit:hover,.orbit:focus{stroke:#f0abfc;outline:none}.orbit.curo{stroke:#64748b}.orbit.tgt{stroke:#f0abfc;stroke-width:2.6;stroke-dasharray:5 4}
+.olbl{font-size:9px;fill:#94a3b8}.lev{cursor:pointer}.lev line{stroke:#64748b}.lev.curo line{stroke:#e2e8f0}.lev.tgt line{stroke:#f0abfc}.lev:hover line,.lev:focus line{stroke:#f0abfc}.lev:focus{outline:none}
+#a1-ph,#a2-ph{filter:drop-shadow(0 0 6px currentColor)}
+.state{font-size:1.15rem;font-weight:800;margin:0 0 4px}.state.gnd{color:#93c5fd}.state.exc{color:#fde047}
+.bigbtns{display:grid;gap:8px;margin:8px 0}.btn.big{font-size:1.05rem;padding:12px 14px}.btn.abs{background:#0e7490;border-color:#0e7490;color:#fff}.btn.emi{background:#a21caf;border-color:#a21caf;color:#fff}
+.proc p{margin:6px 0}.pabs{color:#67e8f9}.pemi{color:#f5d0fe}.pmiss{color:#fde68a}
+.tasks{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:4px}.tasks li.okt{color:var(--ok)}
+.chips.big button{font-size:.95rem;padding:8px 12px}.chips button.got{border-color:var(--ok)}
+.labpanel .chips button{background:#0f172a;color:#e2e8f0;border-color:#475569}.labpanel .chips button[aria-pressed="true"],.labpanel .chips button.got{border-color:#22c55e}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle;box-shadow:0 0 6px currentColor}
+.specsvg{width:100%;height:auto;display:block}.sline.grow{animation:growl .6s ease-out;transform-origin:center;transform-box:fill-box}@keyframes growl{from{transform:scaleY(0)}}
+.readout{display:block!important;border:1px solid #334155;border-radius:10px;padding:8px 10px;margin-top:8px;background:#0b1020}.readout p{margin:3px 0}.rbig{font-size:1.1rem}
+.specrow{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:8px;margin:2px 0}.specrow b{font-size:.9rem}.specrow.mystery{margin-top:10px;padding-top:8px;border-top:1px dashed #475569}.specrow.mystery b{color:#fde047}
+.opt.right{outline:2px solid var(--ok);border-radius:8px}.opt.wrong span{text-decoration:line-through;text-decoration-color:var(--no)}
+.nextbar{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:14px}
+.donecard{border:2px solid var(--ok)!important;background:color-mix(in srgb,var(--ok) 10%,var(--panel))}.donecard h3{font-size:1.4rem}
+@media (max-width:900px){.lab1{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.lab1 .ctrlcol{grid-column:1/-1}.lab2{grid-template-columns:1fr}}
+@media (max-width:520px){.lab1{grid-template-columns:1fr}.specrow{grid-template-columns:1fr}.stg{font-size:.78rem;padding-right:8px}}
+#printReport .labpanel{background:#fff!important;color:#111!important}#printReport .specsvg rect[fill="#05070d"]{fill:#111}
+.ptgrid8{display:grid;grid-template-columns:24px repeat(8,minmax(0,1fr));gap:3px;max-width:520px}.ptgrid8 .hd{font-size:.7rem;color:var(--muted);text-align:center;font-family:var(--mono);align-self:center}
+.ptc.el{min-height:40px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:6px;cursor:pointer;display:grid;place-items:center;line-height:1.05;padding:2px}.ptc.el b{font-size:.95rem}.ptc .v{font-size:.62rem;font-family:var(--mono)}
+.ptc.el.sel{outline:3px solid var(--ink);outline-offset:-1px}.ptc.el.okc{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--panel2))}.ptc.el.noc{border-color:var(--no)}
+.chips .ptc.el{min-width:46px}
+.ionbox{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:8px 0}.bigion{font-family:var(--mono);font-size:3rem;font-weight:900;min-width:120px;text-align:center}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:0;flex:1 1 240px}.info div{border-bottom:1px solid var(--line);padding:3px 0}.info dt{font-size:.75rem;color:var(--muted)}.info dd{margin:0;font-weight:700}
+.pr1{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.pr1 select.ok{border-color:var(--ok)}.pr1 select.no{border-color:var(--no);outline:2px solid var(--no)}
+.bigf{font-family:var(--mono);font-size:1.6rem;margin:0}
+.builder{display:grid;gap:10px;margin-top:8px}.banks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.banks .chips button{font-family:var(--mono);font-weight:700}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:10px}.work.over{border-color:var(--accent);background:var(--glow)}
+.wcol{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;align-items:center}.wcol .row{flex-basis:100%}
+.itile{display:inline-grid;place-items:center;min-width:54px;height:54px;padding:0 8px;border-radius:50%;font-family:var(--mono);font-weight:800;font-size:1rem;border:2px solid}.itile.poly{border-radius:12px}
+.itile.cat{background:color-mix(in srgb,#d97706 22%,var(--panel2));border-color:#d97706}.itile.ani{background:color-mix(in srgb,#7c3aed 20%,var(--panel2));border-color:#7c3aed}
+.charges{font-family:var(--mono);margin:0}.okt{color:var(--ok)}.not{color:var(--no)}
+.fin{font-family:var(--mono);font-size:1.05rem;max-width:200px}.fprev{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--accent);min-width:60px}.fprevbig{font-family:var(--mono);font-size:1.2rem;margin:0}
+.pq{display:grid;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.pq.okq{border-color:var(--ok)}.pq.noq{border-color:var(--no)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bin{min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start}.bin>b{text-align:center;font-size:.85rem}.bin.over{border-color:var(--accent);background:var(--glow)}.tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sitem{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--panel2);display:grid;gap:4px;cursor:grab;min-width:150px}.sitem.okq{border-color:var(--ok)}.sitem.noq{border-color:var(--no)}.sbtns{display:flex;gap:4px;flex-wrap:wrap}
+.ptc.el.k-metal{background:color-mix(in srgb,#d97706 18%,var(--panel2))}.ptc.el.k-nonmetal{background:color-mix(in srgb,var(--accent) 22%,var(--panel2))}.ptc.el.k-metalloid{background:repeating-linear-gradient(45deg,var(--panel2) 0 5px,var(--line) 5px 6px)}
+.sysvg{width:100%;max-width:330px;height:auto;display:block}.labrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.zoomwrap{flex:0 0 180px;display:grid;gap:4px}.zoom{width:100%;height:auto}
+.bins3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bins3 .bin{min-height:110px}.eqline{font-family:var(--mono);font-size:1.4rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.eqslot{min-width:56px;height:46px;border:2px dashed var(--line);border-radius:10px;background:var(--panel2);font-family:var(--mono);font-size:1.2rem;font-weight:800;color:var(--ink);cursor:pointer}.eqslot.fill{border-style:solid;border-color:var(--accent)}
+.formula{display:grid;justify-items:center;gap:4px;border:2px solid var(--accent);border-radius:14px;padding:10px;margin:6px 0}.formula b{font-family:var(--display);font-size:1.6rem;color:var(--accent)}.nextbar{margin-top:14px;display:flex;justify-content:flex-end}.donecard{border:2px solid var(--ok)!important;background:color-mix(in srgb,var(--ok) 10%,var(--panel))}.donecard h3{font-size:1.4rem}#rail button.locked{opacity:.55}
+@media (max-width:620px){.bins3{grid-template-columns:1fr}}
+.gsv{width:100%;max-width:320px;height:auto;display:block;margin:0 auto;background:var(--panel2);border-radius:10px}.gsv.sm{max-width:200px}.gfig{margin:0;display:grid;justify-items:center;gap:4px;text-align:center}
+.gauges{display:flex;flex-wrap:wrap;gap:8px}.gauge{border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:grid;min-width:110px;background:var(--panel2)}.gauge span{font-size:.72rem;color:var(--muted)}.gauge b{font-family:var(--mono);font-size:1.3rem;color:var(--accent)}.gauge small{font-size:.68rem;color:var(--muted)}
+.hist{display:flex;align-items:flex-end;gap:4px;height:70px;border-bottom:1px solid var(--line);max-width:220px}.hist i{flex:1;background:var(--accent);border-radius:3px 3px 0 0}
+.dread{font-family:var(--mono);margin:4px 0}.dread b{color:var(--accent)}.pbanner{font-weight:900;color:var(--ok);min-height:1.3em}.dev.ok{color:var(--ok)}.dev.warn{color:#d97706}.dev.no{color:var(--no)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.bignum{font-family:var(--display);font-size:4.5rem;font-weight:900;text-align:center;color:var(--accent);line-height:1}.molfig{margin:0;display:grid;justify-items:center;gap:2px}.wrongx{text-decoration:line-through;text-decoration-color:var(--no)}.prefdet{margin:8px 0}.prefdet summary{cursor:pointer;font-weight:700}.tbl4.pref{max-width:240px}
+h3.subh{margin:18px 0 0}.wide>.stack,.wide>.note{align-self:start}
+@media (max-width:560px){.bins,.banks,.work{grid-template-columns:1fr}.bigion{font-size:2.3rem}.ptc.el b{font-size:.78rem}.ptc .v{font-size:.5rem}}
+.ptgrid8{width:100%}.ptgrid8 .ptc.el{min-width:0;overflow:hidden}.ptgrid8>*{min-width:0}
+#printReport{display:none}
+.prblocked{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 24px));background:var(--panel);border:2px solid #d97706;border-radius:12px;padding:12px 40px 12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:.92rem}.prblocked .btn{position:absolute;top:6px;right:6px}@media print{.prblocked{display:none!important}}
+.prpanel{margin-top:14px;border:1px solid var(--accent);background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+@media print{
+ body.printing>*{display:none!important}
+ body.printing>#printReport{display:block!important}
+ body.printing{background:#fff!important;padding:0!important;font-size:10.5pt}
+ #printReport{color:#111}
+ #printReport button,#printReport input[type=range],#printReport [data-hint]{display:none!important}
+ #printReport button.term{display:inline!important;color:inherit;text-decoration:none;padding:0;border:0;background:none}
+ #printReport .chips button[aria-pressed="true"],#printReport .tchips button[aria-current="true"]{display:inline-flex!important;border:1px solid #333!important;box-shadow:none!important}
+ #printReport .pr-mod{break-before:page}
+ #printReport .card,#printReport .stage{background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important}
+ #printReport .fq,#printReport fieldset,#printReport .ro,#printReport svg,#printReport .pr-fig,#printReport table,#printReport .note{break-inside:avoid}
+ #printReport .wide,#printReport .grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}
+ #printReport svg.big{max-height:300px}
+ #printReport textarea{border:1px solid #888;min-height:0;height:auto;white-space:pre-wrap}
+ #printReport .pr-cover h1{font-size:22pt;margin:4px 0 10px}
+ #printReport .pr-tag{font-family:var(--mono);font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:6px}
+ #printReport table.pr-info,#printReport table.pr-status{width:100%;border-collapse:collapse;margin:8px 0}
+ #printReport table.pr-info th,#printReport table.pr-info td,#printReport table.pr-status th,#printReport table.pr-status td{border:1px solid #999;padding:5px 8px;text-align:left}
+ #printReport table.pr-info td{min-width:140px}
+ #printReport .pr-rep{white-space:pre-wrap;font-family:var(--mono);font-size:9pt;border:1px solid #999;padding:8px;border-radius:6px}
+ #printReport .pr-sign{margin-top:24px}
+ #printReport .pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ #printReport .pr-fig{margin:0;border:1px solid #bbb;border-radius:6px;padding:6px;display:grid;gap:4px;justify-items:center}
+ #printReport .pr-fig svg{max-width:100%;max-height:150px}
+ @page{margin:12mm}
+}
+</style>
+
+
+<header class="top"><div class="wrap">
+  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Atomic structure · 10-minute simulation</p><h1>Atomic Light Lesson</h1>
+    <p class="sub">Ground state, excited state &amp; bright-line spectra</p></div>
+  <div class="tools">
+    <select id="modeSel" hidden aria-hidden="true"><option value="45">45</option></select>
+    <label class="small muted" for="lvlSel">Level</label><select id="lvlSel"><option value="1">Beginning</option><option value="2">Developing</option><option value="3">Approaching</option><option value="4">Proficient</option></select>
+    <button class="btn ghost sm" id="printBtn" aria-expanded="false">PRINT</button>
+    <button class="btn ghost sm" id="glossBtn" aria-expanded="false">Glossary</button>
+    <button class="btn ghost sm" id="readBtn" aria-pressed="false">Read aloud: off</button>
+    <button class="btn ghost sm" id="motionBtn" aria-pressed="false">Reduce motion: off</button>
+    <button class="btn ghost sm" id="themeBtn" type="button" aria-label="Color theme: Auto (follows system setting). Activate to switch to Light.">Theme: Auto</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <details class="goals"><summary>Learning goals</summary><div class="g">
+    <p><b>Essential question:</b> How do electrons produce light, and how can scientists use bright-line spectra to identify elements?</p>
+    <p><b>Today I will</b> explore how electrons absorb and release energy as they move between energy levels.</p>
+    <p><b>So I can</b> explain how electron transitions produce the bright-line spectra used to identify elements.</p>
+    <div><b>I am successful when I can:</b><ol><li>Distinguish between ground and excited states.</li><li>Identify when an electron absorbs or emits energy.</li><li>Explain how electrons produce bright lines of specific wavelengths.</li><li>Connect unique bright-line spectra to the identification of elements.</li></ol></div>
+    <p class="small muted">10-minute activity. Bohr energy levels (Eₙ = −13.6 eV/n²) apply to hydrogen only; other elements have their own, different energy levels. Visible color bands follow the 2025 NYS Reference Tables (page 2).</p></div></details>
+  <div class="prpanel" id="prPanel" hidden></div>
+  <div class="glosspanel" id="gloss" hidden></div>
+  <nav class="rail" id="rail" aria-label="Modules"></nav>
+  <div class="progress" id="progress"></div>
+  <div id="views"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function sshuf(n,seed){let s=[...String(seed)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=(s>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const SUPD={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'},SUBD='₀₁₂₃₄₅₆₇₈₉';
+const sup=q=>q===0?'':(Math.abs(q)===1?'':SUPD[Math.abs(q)])+(q>0?'⁺':'⁻');
+const toSub=s=>String(s).replace(/\d/g,d=>SUBD[d]);
+const fromSub=s=>String(s).replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'');
+const chg=q=>(q>0?'+':'−')+Math.abs(q);
+
+
+/* ---------- state ---------- */
+const KEY='atomic-light-v1';
+const DEF=()=>({v:1,view:'m1',mode:45,level:2,still:false,
+ m1:{cur:1,tgt:null,last:null,did:{},q:{}},m2:{lines:{},last:null,cur:2,q:{}},m3:{order:null,round:0,res:[],q:{}},
+ m6:{a:{},sub:false,res:null,first:null},t:0,name:''});
+function load(){const d=DEF();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)for(const k in d){if(s[k]!==undefined)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?Object.assign(d[k],s[k]):s[k]}}catch(e){}return d}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const still=()=>S.still||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const short=()=>S.mode===30;
+const mcOK=(q,st,k)=>st[k]!=null&&q.o[st[k]][1];
+
+/* ---------- exact decimal engine (BigInt; no binary floating point) ---------- */
+const SUPN={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+const normIn=t=>String(t==null?'':t).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>SUPN[c]).replace(/[\s,]+/g,'').replace(/[−–]/g,'-').replace(/[×xX*·]/g,'x');
+function parseNum(t){const s=normIn(t);if(!s)return null;const m=s.match(/^([+-]?)(\d*\.?\d*)(?:(?:x10\^?|[eE])([+-]?\d+))?$/);if(!m||!/\d/.test(m[2]))return null;return {neg:m[1]==='-',mant:m[2],exp:m[3]!=null?parseInt(m[3],10):0,sci:m[3]!=null}}
+function toDec(p){let [ip,fp='']=p.mant.split('.');ip=ip||'0';let digits=(ip+fp).replace(/^0+(?=\d)/,'');let s=fp.length-p.exp,n=BigInt(digits||'0');if(s<0){n*=10n**BigInt(-s);s=0}return {n:p.neg?-n:n,s}}
+const D=t=>{const p=parseNum(t);return p?toDec(p):null};
+const P10=k=>10n**BigInt(k);
+function align(a,b){const s=Math.max(a.s,b.s);return [a.n*P10(s-a.s),b.n*P10(s-b.s),s]}
+const dAdd=(a,b)=>{const [x,y,s]=align(a,b);return {n:x+y,s}},dSub=(a,b)=>{const [x,y,s]=align(a,b);return {n:x-y,s}},dMul=(a,b)=>({n:a.n*b.n,s:a.s+b.s});
+const dDiv=(a,b)=>({n:(a.n*P10(b.s+40))/(b.n*P10(a.s)),s:40});
+const dEq=(a,b)=>{const [x,y]=align(a,b);return x===y};
+const dAbs=a=>({n:a.n<0n?-a.n:a.n,s:a.s});
+function dRound(a,place){if(place>=a.s)return {n:a.n*P10(place-a.s),s:place};const f=P10(a.s-place);let q=a.n/f;const r=a.n%f,ar=r<0n?-r:r;if(ar*2n>=f)q+=a.n<0n?-1n:1n;return place>=0?{n:q,s:place}:{n:q*P10(-place),s:0}}
+function msd(a){const d=(a.n<0n?-a.n:a.n).toString();return d.length-1-a.s}
+function roundSig(a,k){if(a.n===0n)return {dec:{n:0n,s:Math.max(0,k-1)},place:Math.max(0,k-1)};let place=k-1-msd(a),r=dRound(a,place);if(r.n!==0n&&msd(r)>msd(a)){place-=1;r=dRound(r,place)}return {dec:r,place}}
+function dStr(a){const neg=a.n<0n;let d=(neg?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s)}return (neg?'-':'')+d}
+const SUPS={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const supStr=n=>String(n).split('').map(c=>SUPS[c]).join('');
+function sciStr(a,k){const r=roundSig(a,k).dec,neg=r.n<0n,e=r.n===0n?0:msd(r);let d=(neg?-r.n:r.n).toString().replace(/0+$/,'')||'0';d=d.padEnd(k,'0').slice(0,k);return (neg?'−':'')+d[0]+(k>1?'.'+d.slice(1):'')+' × 10'+supStr(e)}
+/* best display of a value rounded to k sig figs (scientific notation when trailing zeros would be ambiguous) */
+function fmtSig(a,k){const {dec,place}=roundSig(a,k);if(place>0)return dStr(dec).replace('-','−');const s=dStr(dec);if(place===0&&!/0$/.test(s.replace('-','')))return s.replace('-','−');return sciStr(a,k)}
+const fmtPlace=(a,place)=>dStr(dRound(a,place)).replace('-','−');
+/* significant figures of a typed number */
+function sigOf(t){const p=parseNum(t);if(!p)return null;const m=p.mant,hasDot=m.includes('.'),ds=m.replace('.',''),first=ds.search(/[1-9]/),fp=(m.split('.')[1]||'');
+ const dp=fp.length-p.exp;if(first<0){const c=Math.max(1,fp.length);return {min:c,max:c,amb:false,dp,sci:p.sci,p}}
+ let last=ds.length-1;if(!hasDot)while(last>first&&ds[last]==='0')last--;const min=last-first+1,max=hasDot?min:ds.length-first;return {min,max,amb:max>min,dp,sci:p.sci,p}}
+const PLACE={'-2':'hundreds place','-1':'tens place','0':'ones place','1':'tenths place','2':'hundredths place','3':'thousandths place','4':'ten-thousandths place'};
+const placeName=p=>PLACE[p]||(p+' decimal places');
+const sfWord=n=>n+' significant figure'+(n===1?'':'s');
+/* grade a typed answer. spec: {sig:k} | {dp:place} ; exact = unrounded true value (Dec) */
+function grade(input,exact,spec,opt={}){const si=sigOf(input);if(!si)return {ok:false,kind:'format',msg:'Enter a number such as 4.57, 0.0068, or 3.5 × 10³ (you can type 3.5x10^3).'};
+ const v=toDec(si.p),target=spec.sig!=null?roundSig(exact,spec.sig).dec:dRound(exact,spec.dp),best=spec.sig!=null?fmtSig(exact,spec.sig):fmtPlace(exact,spec.dp);
+ const valOK=dEq(v,target),precOK=spec.sig!=null?(si.min<=spec.sig&&spec.sig<=si.max):(si.dp===spec.dp);
+ if(opt.needSci===true&&!si.sci)return {ok:false,kind:'form',msg:'Write this answer in scientific notation (for example 4.5 × 10³).'};
+ if(opt.needSci===false&&si.sci)return {ok:false,kind:'form',msg:'Write this answer in standard (ordinary) form, not scientific notation.'};
+ if(valOK&&precOK){if(si.amb&&spec.sig!=null&&(S.level===4||opt.strictAmb))return {ok:false,kind:'precision',msg:`${input} is ambiguous: its trailing zeros may or may not be significant. Write ${best} to show exactly ${sfWord(spec.sig)}.`};
+  return {ok:true,amb:si.amb&&spec.sig!=null,best,msg:si.amb&&spec.sig!=null?`Correct value. Tip: ${best} shows the precision without ambiguous zeros.`:''}}
+ const desc=si.amb?`${si.min}–${si.max} significant figures (ambiguous)`:sfWord(si.min);
+ const precMsg=spec.sig!=null?`Right digits, wrong precision: your answer has ${desc}, but it needs ${sfWord(spec.sig)}.${opt.why?' '+opt.why:''}`:`Right digits, wrong precision: your answer goes to the ${placeName(si.dp)}, but it must be rounded to the ${placeName(spec.dp)}.${opt.why?' '+opt.why:''}`;
+ if(valOK)return {ok:false,kind:'precision',msg:precMsg+(spec.sig!=null&&si.max<spec.sig?' Don’t drop zeros that show precision.':'')};
+ const extra=spec.sig!=null?si.min-spec.sig:si.dp-spec.dp;
+ if(dEq(v,exact)||(extra>=3&&si.dp>=0&&dEq(v,dRound(exact,si.dp))))return {ok:false,kind:'unrounded',msg:'That is the full calculator display. Round it to show only the precision the measurements justify.'};
+ const own=spec.sig!=null?(si.min===si.max?roundSig(exact,si.min).dec:null):(si.dp>=0?dRound(exact,si.dp):null);
+ if(own&&dEq(v,own))return {ok:false,kind:'precision',msg:precMsg};
+ return {ok:false,kind:'value',msg:opt.valueMsg||'The number itself is off. Recheck the arithmetic or the rounding (a discarded 5–9 rounds the last kept digit up).'}}
+/* per-character classification for the digit highlighter */
+function charKinds(str){const ch=[...str],dig=ch.map((c,i)=>/\d/.test(c)?i:-1).filter(i=>i>=0),hasDot=str.includes('.'),first=dig.find(i=>ch[i]!=='0');
+ let last=hasDot?dig[dig.length-1]:[...dig].reverse().find(i=>ch[i]!=='0');
+ return ch.map((c,i)=>{let k;if(c==='.')k='dot';else if(c==='-'||c==='−')k='sign';else if(first==null||i<first)k='lead';else if(i>last)k='amb';else if(c!=='0')k='nz';else k=dig.some(j=>j>i&&ch[j]!=='0')?'captive':'trail';return {c,k,sig:k==='nz'||k==='captive'||k==='trail'}})}
+const WHY={lead:'Leading zeros (before the first nonzero digit) are placeholders that locate the decimal point. They are not significant.',captive:'Zeros between nonzero digits (captive zeros) are always significant.',trail:'A trailing zero after a decimal point was recorded on purpose, so it is significant.',amb:'Trailing zeros in a whole number with no decimal point are ambiguous: they may or may not have been measured.',dot:'The decimal point is not a digit. Only digits can be significant.',nz:'All nonzero digits are significant.'};
+/* ---------- glossary (Atomic Light) ---------- */
+const GL=[['ground state','The lowest available energy arrangement of an atom’s electrons. Hydrogen’s electron is in its ground state at n = 1.','H: electron in n = 1'],
+ ['excited state','A higher-energy arrangement reached when an electron absorbs exactly the right amount of energy.','H: electron in n = 3'],
+ ['energy level','One of the allowed energies an electron in an atom can have (labeled n = 1, 2, 3 …).','n = 2'],
+ ['photon','A particle (packet) of light energy. Its energy determines its wavelength and color.','a 656 nm red photon'],
+ ['absorption','An electron gains energy and moves to a higher energy level. It absorbs only a photon whose energy matches an allowed transition.','n = 1 → n = 3'],
+ ['emission','An excited electron falls to a lower energy level and releases the energy difference as a photon.','n = 3 → n = 2 gives red light'],
+ ['wavelength','The distance between neighboring crests of a light wave, measured here in nanometers (nm). Shorter wavelength = higher photon energy.','410 nm (violet)'],
+ ['bright-line spectrum','The set of narrow colored lines given off by an excited gas. Each element’s pattern is unique.','hydrogen’s 4 visible lines'],
+ ['spectroscope','An instrument that spreads light into its separate wavelengths so the bright lines can be seen and measured.','used to identify neon in a sign'],
+ ['electron volt','A tiny unit of energy (eV) used for atoms: 1 eV = 1.60 × 10⁻¹⁹ J.','hydrogen ground state: −13.6 eV'],
+ ['visible light','Light our eyes can detect, about 400 to 700 nm (2025 Reference Table, page 2).','red ≈ 625–700 nm'],
+ ['ultraviolet','Light with wavelengths shorter than violet (below about 400 nm) and more energy per photon. Invisible to our eyes.','hydrogen n = 2 → n = 1: 122 nm'],
+ ['infrared','Light with wavelengths longer than red (above about 700 nm) and less energy per photon. Invisible to our eyes.','hydrogen n = 4 → n = 3: 1875 nm']];
+const GDEF=Object.fromEntries(GL.map(g=>[g[0],g[1]]));
+const T=(w,l)=>`<button class="term" data-term="${w}">${l||w}</button>`;
+let glossSel=0;
+function renderGloss(){const g=GL[glossSel];$('#gloss').innerHTML=`<div class="row" style="justify-content:space-between"><h3>Glossary</h3><button class="btn ghost sm" id="glossClose">Close</button></div><div class="glossterms">${GL.map((x,i)=>`<button data-g="${i}" aria-pressed="${i===glossSel}">${x[0]}</button>`).join('')}</div><div class="glossdef" aria-live="polite"><div style="flex:1 1 260px"><b style="text-transform:capitalize">${g[0]}</b><p>${g[1]}</p></div><div class="eq">${g[2]}</div></div>`;
+ $$('#gloss [data-g]').forEach(b=>b.onclick=()=>{glossSel=+b.dataset.g;renderGloss()});$('#glossClose').onclick=()=>toggleGloss(false)}
+function toggleGloss(on){$('#gloss').hidden=!on;$('#glossBtn').setAttribute('aria-expanded',String(on));if(on)renderGloss()}
+/* ---------- shared UI helpers ---------- */
+function hint(id,text){if(S.level===4)return '';if(S.level===1)return `<p class="hint"><b>Hint:</b> ${text}</p>`;
+ return `<div><button class="btn ghost sm" data-hint="${id}" aria-expanded="false">Show hint</button><p class="hint" id="h-${id}" hidden><b>Hint:</b> ${text}</p></div>`}
+const starter=t=>S.level<=2?`<p class="starter">Sentence starter: ${t}</p>`:'';
+function mcHTML(key,q,st,opts={}){const a=st[key];const ok=a!=null&&q.o[a][1];
+ return `<fieldset class="mc" data-mc="${key}"><legend>${q.q}</legend>${sshuf(q.o.length,key).map(i=>`<label class="opt"><input type="radio" name="mc-${key}" value="${i}" ${a===i?'checked':''}><span>${q.o[i][0]}</span></label>`).join('')}
+ <p class="fb ${a==null?'':ok?'ok':'no'}" aria-live="polite">${a==null?'':(ok?'Correct. ':'Not quite. ')+(q.o[a][2]||'')}</p></fieldset>`}
+function wireMC(root,st,qs,after){$$('[data-mc]',root).forEach(fs=>{const key=fs.dataset.mc;$$('input',fs).forEach(r=>r.onchange=()=>{st[key]=+r.value;save();after?after():null})})}
+
+/* ---------- Bohr + Lewis drawings ---------- */
+function bohr(Z,ne,opts={}){const e=Object.values(EL).find(x=>x.Z===Z),N=e.A-Z,q=Z-ne,sh=shells(ne),R=[44,66,88,110];let s=`<svg class="atom" viewBox="0 0 260 260" role="img" aria-label="${e.name} ${q?'ion':'atom'}: ${Z} protons, ${N} neutrons, ${ne} electrons in shells ${cfg(ne)}">`;
+ const used=Math.max(sh.length,shells(Z).length);
+ for(let i=0;i<used;i++)s+=`<circle cx="130" cy="130" r="${R[i]}" fill="none" stroke="var(--line)" stroke-width="1.5" ${i>=sh.length?'stroke-dasharray="4 4"':''}/>`;
+ if(q)s+=`<circle cx="130" cy="130" r="${R[Math.max(0,sh.length-1)]+10}" fill="none" stroke="${q>0?'var(--cat)':'var(--an)'}" stroke-width="3" stroke-dasharray="7 5"/>`;
+ s+=`<circle cx="130" cy="130" r="28" fill="var(--panel2)" stroke="var(--muted)"/><text x="130" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pro)">${Z} p⁺</text><text x="130" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="var(--neu)">${N} n⁰</text>`;
+ sh.forEach((c,i)=>{for(let k=0;k<c;k++){const a=(-90+k*360/c+i*14)*Math.PI/180;s+=`<circle cx="${f1(130+R[i]*Math.cos(a))}" cy="${f1(130+R[i]*Math.sin(a))}" r="5.5" fill="var(--ele)" stroke="var(--particle-edge)"/>`}});
+ s+=`<text x="252" y="26" text-anchor="end" font-size="22" font-weight="700" fill="${q>0?'var(--cat)':q<0?'var(--an)':'var(--ink)'}">${e.sym}${sup(q)}</text>`;
+ return s+'</svg>'}
+function lewis(sym,dots,q){let s=`<svg class="lewis" viewBox="0 0 150 90" role="img" aria-label="Lewis diagram of ${sym}${q?sup(q):''} with ${q>0?0:dots} dots">`;
+ const cx=75,cy=47,D=[[0,-24],[24,0],[0,24],[-24,0]];
+ if(q>0){s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text><text x="${cx+22}" y="${cy-8}" font-size="16" font-weight="700" fill="var(--cat)">${sup(q)}</text>`;return s+'</svg>'}
+ const n=q<0?8:dots;for(let side=0;side<4;side++){const cnt=(n>side?1:0)+(n>side+4?1:0),[dx,dy]=D[side];
+  for(let j=0;j<cnt;j++){const o=cnt===2?(j?6:-6):0,x=cx+dx+(side%2===0?o:0),y=cy+dy+(side%2===1?o:0)-1;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.6" fill="var(--ele)"/>`}}
+ s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text>`;
+ if(q<0)s+=`<text x="${cx-40}" y="${cy+12}" font-size="40" fill="var(--muted)">[</text><text x="${cx+30}" y="${cy+12}" font-size="40" fill="var(--muted)">]</text><text x="${cx+44}" y="${cy-14}" font-size="16" font-weight="700" fill="var(--an)">${sup(q)}</text>`;
+ return s+'</svg>'}
+
+/* ==== MODULES ==== */
+/* ---------- hydrogen physics: Eₙ = −13.6 eV / n² ; λ = hc/ΔE (hc = 1239.84 eV·nm) ---------- */
+const EN=n=>-13.6/(n*n),HC=1239.84,dE=(a,b)=>Math.abs(EN(a)-EN(b)),lamOf=(a,b)=>HC/dE(a,b);
+const r2=x=>Math.round(x*100)/100,r1=x=>Math.round(x*10)/10;
+function region(l){return l<400?'ultraviolet':l>700?'infrared':'visible'}
+function band25(l){/* 2025 NYS Reference Table, page 2, visible-light bands */return l>700||l<400?null:l>=625?'Red':l>=590?'Orange':l>=565?'Yellow':l>=500?'Green':'Blue/Violet'}
+function colorName(l){return l<400?'ultraviolet (invisible)':l>700?'infrared (invisible)':l<450?'violet':l<500?'blue-green':l<565?'green':l<590?'yellow':l<625?'orange':'red'}
+function wlRGB(l){let r=0,g=0,b=0;if(l>=380&&l<440){r=-(l-440)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=-(l-645)/65}else if(l<=750){r=1}
+ let f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;if(l<380||l>750)return '#9ca3af';const c=v=>Math.round(255*Math.pow(Math.max(0,v)*f,.8));return `rgb(${c(r)},${c(g)},${c(b)})`}
+const phColor=l=>region(l)==='visible'?wlRGB(l):region(l)==='ultraviolet'?'#a78bfa':'#b91c1c';
+const fbB=f=>f?`<p class="fb ${f[0]?'ok':'no'}" aria-live="polite">${f[1]}</p>`:'';
+/* ---------- sound (optional; off by default) ---------- */
+let AC=null;const sndOn=()=>{try{return localStorage.getItem('al-sound')==='1'}catch(e){return false}};
+function beep(kind){if(!sndOn())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime,f={up:[300,700],down:[700,300],ok:[660,990],no:[220,160]}[kind]||[440,440];
+ o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.25);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+/* ---------- stage bar: 4 stages + 10-minute clock ---------- */
+const STG=[['m1','Explore'],['m2','Create'],['m3','Identify'],['m4','Check']];
+function stageBar(k){const t=S.t||0,mm=Math.floor(t/60),ss=String(t%60).padStart(2,'0');return `<div class="stagebar labpanel"><div class="stages" role="list">${STG.map(([kk,l],i)=>`<button role="listitem" data-go="${kk}" class="stg ${kk===k?'on':''} ${DONE[kk]()?'done':''}" aria-current="${kk===k}"><span>${i+1}</span>${l}${DONE[kk]()?' ✓':''}</button>`).join('')}</div>
+ <div class="clockbox"><span class="clk" id="clk" aria-label="Time on task">⏱ ${mm}:${ss} / 10:00</span><div class="tbar" aria-hidden="true"><i id="tbarI" style="width:${Math.min(100,t/6)}%"></i></div></div>
+ <div class="row"><button class="btn ghost sm" id="sndB" aria-pressed="${sndOn()}">${sndOn()?'🔊 Sound on':'🔇 Sound off'}</button><button class="btn ghost sm" id="keyB" aria-expanded="false">Teacher key</button></div></div><div id="keyP" class="card keyp" hidden></div>`}
+function wireStage(){const sb=$('#sndB');if(sb)sb.onclick=()=>{try{localStorage.setItem('al-sound',sndOn()?'0':'1')}catch(e){}sb.textContent=sndOn()?'🔊 Sound on':'🔇 Sound off';sb.setAttribute('aria-pressed',String(sndOn()));beep('ok')};
+ const kb=$('#keyB');if(kb)kb.onclick=()=>{const p=$('#keyP');if(p.hidden){if(!confirm('Show the teacher answer key? (Students: please close it.)'))return;p.innerHTML=keyHTML();p.hidden=false;kb.setAttribute('aria-expanded','true');const rs=$('#resetAll');if(rs)rs.onclick=()=>{if(!confirm('Reset the entire activity for this browser?'))return;const v=S.view;S=DEF();save();show('m1')}}else{p.hidden=true;kb.setAttribute('aria-expanded','false')}}}
+setInterval(()=>{if(document.hidden||!S)return;if(S.m6&&S.m6.sub)return;S.t=(S.t||0)+1;if(S.t%5===0)save();const c=document.getElementById('clk');if(c){const mm=Math.floor(S.t/60),ss=String(S.t%60).padStart(2,'0');c.textContent=`⏱ ${mm}:${ss} / 10:00`;const b=document.getElementById('tbarI');if(b)b.style.width=Math.min(100,S.t/6)+'%'}},1000);
+/* ---------- atom + energy-level diagram ---------- */
+const AR=n=>18+n*22,ANG=-50*Math.PI/180,AX=n=>160+AR(n)*Math.cos(ANG),AY=n=>160+AR(n)*Math.sin(ANG);
+const EY=E=>300-(E+13.6)/13.6*262;
+function atomSVG(st,id){let s=`<svg class="atomsvg" id="${id}" viewBox="0 0 320 320" role="img" aria-label="Bohr model of hydrogen: one proton in the nucleus, electron in energy level n = ${st.cur}${st.cur===1?' (ground state)':' (excited state)'}">`;
+ for(let n=1;n<=6;n++)s+=`<circle class="orbit ${st.tgt===n?'tgt':''} ${st.cur===n?'curo':''}" data-lv="${n}" cx="160" cy="160" r="${AR(n)}" fill="none" tabindex="0" role="button" aria-label="Select energy level n = ${n}"/><text x="${160-AR(n)*0.71-4}" y="${160+AR(n)*0.71+4}" class="olbl" text-anchor="end">n=${n}</text>`;
+ s+=`<circle cx="160" cy="160" r="11" fill="#dc2626" stroke="#fff" stroke-width="1.2"/><text x="160" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">p⁺</text>`;
+ s+=`<g id="${id}-ph" opacity="0"><circle r="9" fill="currentColor" opacity=".35"/><circle r="4.5" fill="currentColor"/></g>`;
+ s+=`<circle id="${id}-el" cx="${f1(AX(st.cur))}" cy="${f1(AY(st.cur))}" r="7" fill="#9ca3af" stroke="#e5e7eb" stroke-width="1.5"/><text id="${id}-elt" x="${f1(AX(st.cur)+10)}" y="${f1(AY(st.cur)-8)}" font-size="10" fill="#e5e7eb">e⁻</text>`;
+ return s+`<text x="8" y="314" font-size="9" fill="#94a3b8">Not to scale. Red = proton, grey = electron.</text></svg>`}
+function levelSVG(st,id,arrow){let s=`<svg class="levsvg" id="${id}" viewBox="0 0 230 320" role="img" aria-label="Energy-level diagram for hydrogen; electron at n = ${st.cur}">`;
+ s+=`<line x1="40" y1="20" x2="40" y2="306" stroke="#64748b"/><text x="10" y="16" font-size="9" fill="#94a3b8">Energy</text><text x="44" y="${EY(0)-4}" font-size="9" fill="#94a3b8">0 eV (electron free)</text><line x1="40" y1="${EY(0)}" x2="220" y2="${EY(0)}" stroke="#475569" stroke-dasharray="3 3"/>`;
+ for(let n=1;n<=6;n++){const y=EY(EN(n));s+=`<g class="lev ${st.tgt===n?'tgt':''} ${st.cur===n?'curo':''}" data-lv="${n}" tabindex="0" role="button" aria-label="Energy level n = ${n}, ${r2(EN(n))} eV"><rect x="40" y="${y-3}" width="180" height="6" fill="transparent"/><line x1="60" y1="${y}" x2="190" y2="${y}" stroke-width="${st.cur===n?3:2}"/></g>`;
+  s+=`<text x="${n>=4?(n%2?196:24):196}" y="${y+(n>=4?(n===4?6:n===5?-1:-4):4)}" font-size="${n>=4?8:10}" fill="#cbd5e1" ${n>=4&&n%2===0?'text-anchor="start"':''}>n=${n}${n<=3?' · '+r2(EN(n))+' eV':''}</text>`}
+ if(arrow){const y1=EY(EN(arrow[0])),y2=EY(EN(arrow[1])),c=arrow[2];s+=`<defs><marker id="${id}-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker></defs><line x1="125" y1="${y1}" x2="125" y2="${y2}" stroke="${c}" stroke-width="3" marker-end="url(#${id}-ah)"/>`}
+ s+=`<circle id="${id}-dot" cx="110" cy="${EY(EN(st.cur))}" r="5" fill="#9ca3af" stroke="#fff"/>`;
+ return s+'</svg>'}
+/* animation: absorb = photon in, then electron up; emit = electron down, then photon out */
+let ANIM=null;
+function runTransition(id,lid,from,to,onDone){const svg=$('#'+id);if(!svg){onDone&&onDone();return}const el=$('#'+id+'-el'),et=$('#'+id+'-elt'),ph=$('#'+id+'-ph'),dot=lid?$('#'+lid+'-dot'):null,up=to>from,l=lamOf(from,to),col=phColor(l);
+ ph.style.color=col;const ex=x=>{};if(ANIM)ANIM.cancel=true;const A=ANIM={t:0,last:null,paused:false,cancel:false};
+ const set=(p)=>{/* p 0..1 */const pe=up?Math.max(0,(p-.5)/.5):Math.min(1,p/.5),pp=up?Math.min(1,p/.5):Math.max(0,(p-.5)/.5);
+  const n=from+(to-from)*(pe<.5?2*pe*pe:1-Math.pow(-2*pe+2,2)/2),x=160+AR(n)*Math.cos(ANG),y=160+AR(n)*Math.sin(ANG);el.setAttribute('cx',f1(x));el.setAttribute('cy',f1(y));et.setAttribute('x',f1(x+10));et.setAttribute('y',f1(y-8));
+  if(dot)dot.setAttribute('cy',f1(EY(EN(from)+(EN(to)-EN(from))*pe)));
+  const ox=310,oy=40,tx=AX(up?from:to),ty=AY(up?from:to);let px,py;if(up){px=ox+(tx-ox)*pp;py=oy+(ty-oy)*pp}else{px=tx+(ox-tx)*pp;py=ty+(oy-ty)*pp}
+  const wob=Math.sin(pp*Math.PI*8)*5;ph.setAttribute('transform',`translate(${f1(px+wob*.6)} ${f1(py+wob)})`);ph.setAttribute('opacity',(up?(pp<1&&p<.5):(p>.5&&pp<1))?'1':'0')};
+ if(still()){set(1);onDone&&onDone();ANIM=null;return}
+ const D=1700,step=ts=>{if(A.cancel)return;if(A.last==null)A.last=ts;if(!A.paused)A.t+=ts-A.last;A.last=ts;const p=Math.min(1,A.t/D);if(!document.body.contains(svg)){ANIM=null;return}set(p);if(p<1)requestAnimationFrame(step);else{ANIM=null;onDone&&onDone()}};requestAnimationFrame(step)}
+function pauseAnim(){if(ANIM){ANIM.paused=!ANIM.paused;return ANIM.paused}return null}
+
+/* ---------- Part 1: explore energy levels ---------- */
+const Q1={q:'Checkpoint: what must happen for an electron to move from the ground state to an excited state?',o:[['It must absorb exactly the energy difference between the two levels (for example, a matching photon)',1,'Only the exact energy difference is absorbed; then the electron jumps up to the higher level.'],['It must emit a photon',0,'Emitting a photon releases energy and moves the electron DOWN.'],['It must lose energy',0,'Moving to a higher level requires GAINING energy.'],['The nucleus must gain a proton',0,'The nucleus does not change; only the electron’s energy changes.']]};
+const p1Tasks=()=>({abs:!!S.m1.did.abs,emit:!!S.m1.did.emit,miss:!!S.m1.did.miss});
+const m1Done=()=>Object.values(p1Tasks()).every(Boolean)&&mcOK(Q1,S.m1.q,'c');
+let busy1=false,msg1=null;
+function photonOpts(cur){const o=[];for(let m=cur+1;m<=Math.min(6,cur+3);m++)o.push({E:r2(dE(cur,m)),to:m});if(cur<=4){const mid=r2((dE(cur,cur+1)+dE(cur,cur+2))/2);o.splice(1,0,{E:mid,to:null})}return o}
+function m1(){const st=S.m1,ex=st.cur>1,tk=p1Tasks();
+ return `<section>${stageBar('m1')}<div class="shead"><div class="t"><p class="eyebrow">Part 1 · Explore · 2 min</p><h2>Electron energy levels in hydrogen</h2><p>Click an energy level (on the atom or the diagram) to choose a target, then press <b>Absorb energy</b> or <b>Emit energy</b>.</p></div></div>
+ <div class="labpanel lab1"><div class="atomcol">${atomSVG(st,'a1')}</div><div class="levcol">${levelSVG(st,'l1',st.last?[st.last.from,st.last.to,phColor(lamOf(st.last.from,st.last.to))]:null)}</div>
+  <div class="ctrlcol"><p class="state ${ex?'exc':'gnd'}" aria-live="polite">${ex?'⚡ Excited state':'● Ground state'} · electron in <b>n = ${st.cur}</b> (${r2(EN(st.cur))} eV)</p>
+   <p class="small">Target level: <b>${st.tgt?'n = '+st.tgt:'none (click a level)'}</b></p>
+   <div class="bigbtns"><button class="btn big abs" id="absB">⬆ ABSORB ENERGY</button><button class="btn big emi" id="emiB">⬇ EMIT ENERGY</button></div>
+   <div class="row"><button class="btn ghost sm" id="playB">▶ Play</button><button class="btn ghost sm" id="pauseB">⏸ Pause</button><button class="btn ghost sm" id="rst1">↺ Reset</button></div>
+   <div class="proc" aria-live="polite">${msg1?msg1:'<p class="small muted">The electron starts in the ground state (n = 1).</p>'}</div></div></div>
+ <div class="wide"><div class="card"><h3>Test the rule: only matching photons are absorbed</h3><p class="small">Send a photon with a chosen energy at the electron (now in n = ${st.cur}).</p>
+  ${st.cur<6?`<div class="chips">${photonOpts(st.cur).map(o=>`<button data-ph="${o.E}" data-to="${o.to||''}">${o.E.toFixed(2)} eV photon</button>`).join('')}</div>`:'<p class="small muted">n = 6 is the highest level shown. Emit energy first.</p>'}
+  <p class="small muted">Not every transition gives visible light: drops to n = 1 give ultraviolet, and drops to n = 3 or higher give infrared.</p></div>
+  <div class="card"><h3>Your tasks</h3><ul class="tasks">${[['abs','Make the electron absorb energy (ground → excited state)'],['emit','Make the electron emit energy (a photon leaves)'],['miss','Send a photon that does NOT match any transition']].map(([k,l])=>`<li class="${tk[k]?'okt':''}">${tk[k]?'✓':'○'} ${l}</li>`).join('')}</ul>
+  ${mcHTML('c',Q1,st.q)}</div></div>${nextBtnL('m1')}</section>`}
+function doMove(to,how){const st=S.m1,from=st.cur;if(busy1||to===from||to<1||to>6)return;busy1=true;const up=to>from,l=lamOf(from,to),reg=region(l);
+ beep(up?'up':'down');runTransition('a1','l1',from,to,()=>{busy1=false;st.cur=to;st.tgt=null;st.last={from,to};if(up)st.did.abs=1;else st.did.emit=1;
+  msg1=up?`<p class="pabs"><b>Absorption — electron gains energy.</b> n = ${from} → n = ${to}: absorbed ${r2(dE(from,to))} eV. Now in an <b>excited state</b>.</p>`:`<p class="pemi"><b>Emission — electron releases energy.</b> n = ${from} → n = ${to}: a photon of ${r2(dE(from,to))} eV, λ ≈ <b>${Math.round(l)} nm</b> (${reg==='visible'?`<span style="color:${wlRGB(l)}">■</span> visible, ${colorName(l)}`:reg==='ultraviolet'?'ultraviolet: not visible':'infrared: not visible'}).${to===1?' Back in the <b>ground state</b>.':''}</p>`;save();show('m1',true)})}
+function m1w(){const st=S.m1,rr=()=>show('m1',true);wireStage();wireMC($('#views'),st.q,null,rr);
+ $$('[data-lv]').forEach(e=>{const pick=()=>{if(busy1)return;const n=+e.dataset.lv;st.tgt=n===st.cur?null:n;save();rr()};e.addEventListener('click',pick);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick()}})});
+ $('#absB').onclick=()=>{if(st.cur>=6){msg1='<p class="small">The electron is already in n = 6, the highest level shown. Emit energy first.</p>';rr();return}const to=st.tgt&&st.tgt>st.cur?st.tgt:st.cur+1;doMove(to)};
+ $('#emiB').onclick=()=>{if(st.cur===1){msg1='<p class="small">The electron is in the ground state (n = 1), the lowest level, so it cannot drop any lower. Absorb energy first.</p>';rr();return}const to=st.tgt&&st.tgt<st.cur?st.tgt:st.cur-1;doMove(to)};
+ $('#playB').onclick=()=>{if(ANIM&&ANIM.paused){pauseAnim();return}if(st.tgt)doMove(st.tgt);else $('#absB').click()};
+ $('#pauseB').onclick=()=>{const p=pauseAnim();if(p!=null)$('#pauseB').textContent=p?'⏯ Resume':'⏸ Pause'};
+ $('#rst1').onclick=()=>{if(ANIM)ANIM.cancel=true;busy1=false;st.cur=1;st.tgt=null;st.last=null;msg1=null;save();rr()};
+ $$('[data-ph]').forEach(b=>b.onclick=()=>{if(busy1)return;const E=+b.dataset.ph,to=b.dataset.to?+b.dataset.to:null;if(to){doMove(to)}else{st.did.miss=1;beep('no');msg1=`<p class="pmiss"><b>Not absorbed.</b> A ${E.toFixed(2)} eV photon does not equal the energy difference between n = ${st.cur} and any higher level, so it passes straight through. The electron stays in n = ${st.cur}.</p>`;save();
+  const svg=$('#a1'),ph=$('#a1-ph');if(svg&&!still()){ph.style.color='#fde047';let t0=null;const go=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/1200);ph.setAttribute('transform',`translate(${f1(310-300*p)} ${f1(40+240*p)})`);ph.setAttribute('opacity',p<1?'1':'0');if(p<1&&document.body.contains(svg))requestAnimationFrame(go);else rr()};requestAnimationFrame(go)}else rr()}});
+ wireNextL()}
+
+/* ---------- spectrum display (lines placed by wavelength) ---------- */
+function specSVG(lines,o={}){const lo=o.lo||400,hi=o.hi||700,W=600,X=l=>20+(l-lo)/(hi-lo)*(W-40),H=o.h||70;
+ let s=`<svg class="specsvg" ${o.id?`id="${o.id}"`:''} viewBox="0 0 ${W} ${H+(o.unit===false?20:34)}" role="img" aria-label="${o.label||'Emission spectrum'}: ${lines.length} bright line${lines.length===1?'':'s'}${o.gray?'':' at '+lines.map(x=>Math.round(x[0])+' nm').join(', ')}">`;
+ if(o.bands)[[625,700,'Red'],[590,625,'Orange'],[565,590,'Yellow'],[500,565,'Green'],[400,500,'Blue/Violet']].forEach(([a,b,n])=>{if(b<lo||a>hi)return;const x1=X(Math.max(a,lo)),x2=X(Math.min(b,hi));s+=`<rect x="${f1(x1)}" y="0" width="${f1(x2-x1)}" height="12" fill="${wlRGB((a+b)/2)}" opacity=".35"/><text x="${f1((x1+x2)/2)}" y="9" text-anchor="middle" font-size="8" fill="#e2e8f0">${n}</text>`});
+ const y0=o.bands?14:2;s+=`<rect x="20" y="${y0}" width="${W-40}" height="${H-y0}" fill="#05070d" stroke="#334155"/>`;
+ lines.forEach(([l,i])=>{const x=X(l);if(l<lo||l>hi)return;const c=o.gray?'#f1f5f9':wlRGB(l);s+=`<rect class="sline ${o.grow===Math.round(l)?'grow':''}" x="${f1(x-1.6)}" y="${y0+2}" width="3.2" height="${H-y0-4}" fill="${c}" opacity="${f1(.45+.55*(i==null?1:i))}"/>${o.glow?`<rect x="${f1(x-5)}" y="${y0+2}" width="10" height="${H-y0-4}" fill="${c}" opacity=".18"/>`:''}`});
+ for(let t=Math.ceil(lo/50)*50;t<=hi;t+=(hi-lo>200?50:25)){const x=X(t);s+=`<line x1="${f1(x)}" y1="${H}" x2="${f1(x)}" y2="${H+5}" stroke="#94a3b8"/><text x="${f1(x)}" y="${H+15}" text-anchor="middle" font-size="${o.fs||10}" fill="#cbd5e1">${t}</text>`}
+ return s+(o.unit===false?'':`<text x="${W-20}" y="${H+30}" text-anchor="end" font-size="9" fill="#94a3b8">wavelength (nm)</text>`)+'</svg>'}
+
+/* ---------- Part 2: create hydrogen's bright-line spectrum ---------- */
+const BAL=[3,4,5,6];
+const Q2={q:'Checkpoint: why does hydrogen produce several distinct bright lines instead of one continuous rainbow?',o:[['Its electron can only have certain energies, so only certain energy differences, and therefore only certain wavelengths, are emitted',1,'Each line comes from one allowed drop (3→2, 4→2, 5→2, 6→2). Energies in between are not allowed, so there is no continuous rainbow.'],['The spectroscope blocks the other colors',0,'Nothing is blocked; the atom only emits those specific wavelengths.'],['Hydrogen atoms are different colors',0,'All hydrogen atoms are identical; the lines come from different electron drops.'],['The electron absorbs light while it falls',0,'Falling (downward) transitions always RELEASE energy as photons.']]};
+const m2Done=()=>BAL.every(n=>S.m2.lines[n])&&mcOK(Q2,S.m2.q,'c');
+let busy2=false;
+function readout(n){const l=lamOf(n,2),E=dE(n,2),b=band25(l);return `<div class="readout"><p class="rbig"><span class="sw" style="background:${wlRGB(l)}"></span>n = ${n} → n = 2 · <b>≈ ${Math.round(l)} nm</b> · ${colorName(l)}</p>
+ <p><b>Energy released</b> = E<sub>${n}</sub> − E<sub>2</sub> = (${r2(EN(n))} eV) − (${r2(EN(2))} eV) = <b>${r2(E)} eV</b> (${(E*1.602).toFixed(2)} × 10⁻¹⁹ J)</p>
+ <p class="small">λ = hc ÷ E = 1240 eV·nm ÷ ${r2(E)} eV ≈ ${Math.round(l)} nm · 2025 Reference Table color band: <b>${b}</b></p></div>`}
+function m2(){const st=S.m2,lines=BAL.filter(n=>st.lines[n]).map(n=>[lamOf(n,2),1]);
+ return `<section>${stageBar('m2')}<div class="shead"><div class="t"><p class="eyebrow">Part 2 · Create · 3 min</p><h2>Make hydrogen’s bright-line spectrum</h2><p>Energy (heat or electricity) has already excited the electron. Choose a drop to n = 2 and watch the photon add a line to the spectrum.</p></div></div>
+ <div class="labpanel lab2"><div class="atomcol">${atomSVG({cur:st.cur||2,tgt:null},'a2')}</div>
+  <div class="speccol"><div class="chips big">${BAL.map(n=>`<button data-bal="${n}" class="${st.lines[n]?'got':''}" ${busy2?'disabled':''}><span class="sw" style="background:${wlRGB(lamOf(n,2))}"></span>n = ${n} → n = 2</button>`).join('')}</div>
+   <p class="small">${BAL.filter(n=>st.lines[n]).length} of 4 visible lines collected</p>
+   ${specSVG(lines,{id:'spec2',bands:true,glow:true,grow:st.last?Math.round(lamOf(st.last,2)):null,label:'Your hydrogen emission spectrum'})}
+   <div id="ro2" aria-live="polite">${st.last?readout(st.last):'<p class="small muted">The lines are placed by wavelength, so their spacing is physically meaningful.</p>'}</div>
+   <div class="row"><button class="btn ghost sm" id="pause2">⏸ Pause</button><button class="btn ghost sm" id="rst2">↺ Reset spectrum</button></div></div></div>
+ <div class="card">${mcHTML('c',Q2,st.q)}<p class="small muted">These four visible lines are hydrogen’s Balmer series. Drops to n = 1 give ultraviolet light, and drops to n = 3 give infrared light: real, but invisible.</p></div>${nextBtnL('m2')}</section>`}
+function m2w(){const st=S.m2,rr=()=>show('m2',true);wireStage();wireMC($('#views'),st.q,null,rr);
+ $$('[data-bal]').forEach(b=>b.onclick=()=>{if(busy2)return;const n=+b.dataset.bal;busy2=true;$$('[data-bal]').forEach(x=>x.disabled=true);
+  const el=$('#a2-el'),et=$('#a2-elt');el.setAttribute('cx',f1(AX(n)));el.setAttribute('cy',f1(AY(n)));et.setAttribute('x',f1(AX(n)+10));et.setAttribute('y',f1(AY(n)-8));beep('down');
+  runTransition('a2',null,n,2,()=>{busy2=false;st.lines[n]=1;st.last=n;st.cur=2;save();rr()})});
+ $('#pause2').onclick=()=>{const p=pauseAnim();if(p!=null)$('#pause2').textContent=p?'⏯ Resume':'⏸ Pause'};
+ $('#rst2').onclick=()=>{if(ANIM)ANIM.cancel=true;busy2=false;st.lines={};st.last=null;st.cur=2;save();rr()};wireNextL()}
+
+/* ---------- Part 3: identify the mystery element ---------- */
+/* major visible emission lines (nm), relative brightness 0–1 (NIST Atomic Spectra Database values, rounded) */
+const SPEC={H:[[656.3,1],[486.1,.7],[434.0,.5],[410.2,.4]],
+ He:[[667.8,.6],[587.6,1],[501.6,.5],[492.2,.35],[471.3,.45],[447.1,.75]],
+ Ne:[[540.1,.5],[585.2,1],[588.2,.6],[594.5,.8],[597.6,.5],[603.0,.6],[607.4,.7],[609.6,.6],[614.3,.85],[616.4,.6],[621.7,.6],[626.6,.6],[630.5,.6],[633.4,.85],[638.3,.75],[640.2,.95],[650.7,.8],[659.9,.6],[667.8,.6],[671.7,.5],[692.9,.7]]};
+const ELN={H:'Hydrogen',He:'Helium',Ne:'Neon'};
+const WHY3={H:'Four lines only: red 656 nm, blue-green 486 nm, and violet 434 and 410 nm, exactly hydrogen’s pattern.',He:'A very bright yellow line at 588 nm, plus lines at 668, 502, 492, 471 and 447 nm, match helium.',Ne:'A crowded group of orange and red lines from 585 to 693 nm (plus a green line at 540 nm) matches neon.'};
+const RND=[{t:'Round 1 · full-color spectrum',o:{}},{t:'Round 2 · black-and-white spectrum: match the line positions',o:{gray:true}},{t:'Round 3 · zoomed section only (430–670 nm), black-and-white',o:{gray:true,lo:430,hi:670}}];
+const Q3={q:'Checkpoint: why can scientists identify an unknown element using its emission spectrum?',o:[['Each element has its own unique set of energy levels, so its pattern of bright lines is unique, like a fingerprint',1,'The line positions (wavelengths) act as an element’s fingerprint, even in distant stars.'],['All elements give the same lines, but with different brightness',0,'Different elements give lines at different wavelengths.'],['The color of the flame is the only thing that matters',0,'Scientists measure the exact wavelengths of the lines, not just the overall color.'],['Only hydrogen produces a spectrum',0,'Every element produces its own spectrum.']]};
+const m3Done=()=>(S.m3.res||[]).filter(r=>r&&r.ok).length===3&&mcOK(Q3,S.m3.q,'c');
+function m3(){const st=S.m3;if(!st.order){const a=['H','He','Ne'];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}st.order=a;save()}
+ const k=Math.min(st.round||0,2),ans=st.order[k],res=st.res[k]||{},R=RND[k],allDone=(st.res||[]).filter(r=>r&&r.ok).length===3;
+ return `<section>${stageBar('m3')}<div class="shead"><div class="t"><p class="eyebrow">Part 3 · Identify · 3 min</p><h2>Spectroscope challenge: identify the mystery element</h2><p>Compare the <b>positions</b> of the bright lines in the mystery spectrum with the reference spectra.</p></div></div>
+ <div class="labpanel lab3"><h3>Reference spectra</h3>${['H','He','Ne'].map(e=>`<div class="specrow"><b>${ELN[e]}</b>${specSVG(SPEC[e],{h:44,fs:8,unit:false,lo:R.o.lo,hi:R.o.hi,label:ELN[e]+' reference spectrum'})}</div>`).join('')}
+  <div class="specrow mystery"><b>Mystery</b>${specSVG(SPEC[ans],{h:56,fs:8,gray:R.o.gray,lo:R.o.lo,hi:R.o.hi,label:'Mystery spectrum'})}</div>
+  <p class="small" style="color:#cbd5e1">Reference data: major visible emission lines (NIST Atomic Spectra Database), placed by wavelength.</p></div>
+ <div class="card"><h3>${allDone?'All three rounds complete':R.t} <span class="small muted">${k+1} of 3</span></h3>
+  ${allDone?`<p class="fb ok">✓ Correct: ${ELN[ans]}. ${WHY3[ans]}</p><p class="fb ok">You identified all three mystery elements${(st.res||[]).every(r=>r.first)?' on the first try':''}.</p>`:`<div class="chips big">${['H','He','Ne'].map(e=>`<button data-id3="${e}" aria-pressed="${res.pick===e}" ${res.ok?'disabled':''}>${ELN[e]}</button>`).join('')}</div>`}
+  <div aria-live="polite">${res.pick&&!allDone?(res.ok?`<p class="fb ok">✓ Correct: ${ELN[ans]}. ${WHY3[ans]}</p><p class="note small">Each element has a unique set of electron energy levels, producing its characteristic bright-line emission spectrum.</p>`:`<p class="fb no">Not ${ELN[res.pick]}: its lines are in different places. Line up each mystery line with a reference spectrum and try again.</p>`):''}</div>
+  ${res.ok&&k<2?`<div class="row"><button class="btn" id="nextR">Next round ▶</button></div>`:''}
+  ${allDone?`<p class="note small">Each element has a unique set of electron energy levels, producing its characteristic bright-line emission spectrum.</p>${mcHTML('c',Q3,st.q)}`:''}</div>${nextBtnL('m3')}</section>`}
+function m3w(){const st=S.m3,rr=()=>show('m3',true);wireStage();wireMC($('#views'),st.q,null,rr);
+ $$('[data-id3]').forEach(b=>b.onclick=()=>{const k=st.round||0,ans=st.order[k],r=st.res[k]=st.res[k]||{tries:0};r.pick=b.dataset.id3;r.tries++;r.ok=r.pick===ans;if(r.ok&&r.first==null)r.first=r.tries===1;if(r.ok&&k===2)st.round=2;beep(r.ok?'ok':'no');save();rr()});
+ const n=$('#nextR');if(n)n.onclick=()=>{st.round=(st.round||0)+1;save();rr()};wireNextL()}
+
+/* ---------- Part 4: quick mastery check ---------- */
+const MQ=[{q:'An electron in its lowest available energy level is in which state?',o:['Excited state','Ground state','Ionized state','Emission state'],a:1,why:'The lowest available energy level is the ground state; any higher level is an excited state.'},
+ {q:'What occurs when an electron absorbs the correct amount of energy?',o:['It moves to a higher energy level.','It moves to a lower energy level.','It becomes a proton.','It emits a photon immediately.'],a:0,why:'Absorbing energy raises the electron to a higher level (an excited state).'},
+ {q:'What happens when an excited electron moves to a lower energy level?',o:['Energy is absorbed.','A neutron is released.','A photon is emitted.','The nucleus disappears.'],a:2,why:'A downward transition releases the energy difference as a photon.'},
+ {q:'Why does each element produce a characteristic bright-line emission spectrum?',o:['Every element has the same energy levels.','Each element has a distinct set of allowed electron energy transitions.','Electrons produce all wavelengths equally.','Spectral colors depend only on temperature.'],a:1,why:'Different elements have different energy levels, so their photon energies (and line positions) differ.'},
+ {q:'A hydrogen electron drops from n = 3 to n = 2. What is emitted?',o:['Red light, approximately 656 nm','Green light, approximately 550 nm','Violet light, approximately 410 nm','No energy'],a:0,why:'E₃ − E₂ = 1.89 eV, which gives λ ≈ 656 nm: red light. (410 nm comes from n = 6 → n = 2.)'}];
+const qState=i=>{const a=S.m6.a[i]||[];if(a.includes(MQ[i].a))return a[0]===MQ[i].a?'ok1':'ok2';return a.length>=2?'no':a.length===1?'retry':'open'};
+const m4Done=()=>!!(S.m6.sub&&S.m6.res);
+function finishM(){const m=S.m6;if(MQ.every((q,i)=>['ok1','ok2','no'].includes(qState(i)))){m.res=MQ.map((q,i)=>({ok:qState(i)!=='no',first:qState(i)==='ok1'}));m.sub=true;if(m.first==null)m.first=m.res.filter(r=>r.first).length}}
+function m4(){const m=S.m6,sc=m.res?m.res.filter(r=>r.ok).length:0;
+ return `<section>${stageBar('m4')}<div class="shead"><div class="t"><p class="eyebrow">Part 4 · Check · 2 min</p><h2>Quick mastery check</h2><p>Five questions. You get feedback after each one, and one retry if you miss.</p></div></div>
+ ${MQ.map((q,i)=>{const s=qState(i),a=m.a[i]||[],lock=s!=='open'&&s!=='retry',last=a[a.length-1];return `<div class="fq ${s.startsWith('ok')?'ok':s==='no'?'no':''}"><div class="qh"><span class="qn">${i+1}.</span>${s==='ok1'?'<span class="badge ok">correct</span>':s==='ok2'?'<span class="badge ok">correct on retry</span>':s==='no'?'<span class="badge no">review</span>':s==='retry'?'<span class="badge">try once more</span>':''}</div><p>${q.q}</p>
+  <div class="stack" style="gap:4px">${q.o.map((o,k)=>`<label class="opt ${lock&&k===q.a?'right':''} ${a.includes(k)&&k!==q.a?'wrong':''}"><input type="radio" name="mq${i}" data-mq="${i}" value="${k}" ${last===k?'checked':''} ${lock||(s==='retry'&&a.includes(k))?'disabled':''}><span><b>${'ABCD'[k]}.</b> ${o}</span></label>`).join('')}</div>
+  ${s==='retry'?`<p class="exp">Not quite. Think again: ${hintFor(i)} You have one more try.</p>`:s==='no'?`<p class="exp">The answer is <b>${'ABCD'[q.a]}</b>. ${q.why}</p>`:s.startsWith('ok')?`<p class="fb ok">✓ ${q.why}</p>`:''}</div>`}).join('')}
+ ${m.sub?`<div class="card donecard" role="status"><h3>Score: ${sc}/5 (${Math.round(sc/5*100)}%)${m.first!=null?` <span class="small muted">first try: ${m.first}/5</span>`:''}</h3>
+  <p><b>Summary:</b> electrons absorb energy to move to higher energy levels and emit photons when they move to lower energy levels. The energies of the emitted photons determine their wavelengths. Each element produces a characteristic bright-line emission spectrum that scientists can use to identify it.</p>
+  <p><b>What I learned</b></p><ol><li><b>Ground vs. excited state:</b> the ground state is the lowest available energy level; absorbing exactly the right energy moves an electron to a higher (excited) level.</li><li><b>Emission makes light:</b> a falling electron releases a photon whose energy equals the difference between the levels; a bigger drop means more energy and a shorter wavelength (some photons are UV or IR, not visible).</li><li><b>Spectra are fingerprints:</b> each element’s unique energy levels produce a unique set of bright lines, so scientists can identify elements from their spectra.</li></ol>
+  <p><b>To submit:</b> click <b>Print my report</b> (or <b>PRINT</b> at the top), enter your name, class and teacher, then choose your printer or <b>Save as PDF</b>.</p>
+  <div class="row"><button class="btn" id="donePrint">🖨 Print my report</button><button class="btn ghost" id="tryAgain">↺ Try again</button></div></div>`:''}</section>`}
+function hintFor(i){return ['Which state has the LOWEST energy?','Absorbing energy means the electron GAINS energy. Which way does it move?','Moving down means energy is RELEASED. In what form?','What is different from one element to the next?','A drop to n = 2 from n = 3 is the smallest visible drop. Which color has the longest wavelength?'][i]}
+function m4w(){const m=S.m6,rr=()=>show('m4',true);wireStage();
+ $$('[data-mq]').forEach(r=>r.onchange=()=>{const i=+r.dataset.mq,a=m.a[i]=m.a[i]||[];if(a.length>=2||a.includes(MQ[i].a))return;a.push(+r.value);beep(+r.value===MQ[i].a?'ok':'no');finishM();save();rr()});
+ const dp=$('#donePrint');if(dp){dp.onclick=()=>{const b=document.getElementById('printBtn');if(b)b.click()};if(!m.doneSeen){m.doneSeen=1;save();dp.closest('.donecard').scrollIntoView({behavior:still()?'auto':'smooth',block:'center'})}}
+ const ta=$('#tryAgain');if(ta)ta.onclick=()=>{S.m6={a:{},sub:false,res:null,first:m.first};save();rr();scrollTo(0,0)}}
+function keyHTML(){const o=S.m3.order||['?','?','?'];return `<h3>Teacher answer key</h3><ul class="small"><li><b>Part 1 checkpoint:</b> the electron must absorb exactly the energy difference between the levels.</li><li><b>Part 2 checkpoint:</b> only certain energy levels are allowed, so only certain energy differences (wavelengths) are emitted.</li><li><b>Part 3 rounds (this student’s random order):</b> 1 = ${ELN[o[0]]||'?'}, 2 = ${ELN[o[1]]||'?'}, 3 = ${ELN[o[2]]||'?'}. <b>Checkpoint:</b> each element has unique energy levels, so its line pattern is unique.</li><li><b>Part 4:</b> 1-B, 2-A, 3-C, 4-B, 5-A.</li></ul>
+ <table class="tbl4 small"><thead><tr><th scope="col">Hydrogen transition</th><th scope="col">ΔE (eV)</th><th scope="col">λ (nm)</th><th scope="col">Region</th></tr></thead><tbody>${[[3,2],[4,2],[5,2],[6,2],[2,1],[4,3]].map(([a,b])=>`<tr><td>n = ${a} → n = ${b}</td><td>${r2(dE(a,b))}</td><td>≈ ${Math.round(lamOf(a,b))}</td><td>${region(lamOf(a,b))}${region(lamOf(a,b))==='visible'?' ('+colorName(lamOf(a,b))+')':''}</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn ghost sm" id="resetAll">↺ Reset the entire activity</button></div>`}
+function report(){const m=S.m6,res=m.res||[],r3=S.m3.res||[],L=['','Beginning','Developing','Approaching','Proficient'][S.level];
+ return `Atomic Light Lesson: summary\nLevel: ${L}\nTime on task: ${Math.floor((S.t||0)/60)} min ${(S.t||0)%60} s\nPart 1 Explore: ${DONE.m1()?'complete':'not finished'}\nPart 2 Create: ${BAL.filter(n=>S.m2.lines[n]).length}/4 hydrogen lines${DONE.m2()?' (complete)':''}\nPart 3 Identify: ${r3.filter(r=>r&&r.ok).length}/3 rounds (${r3.filter(r=>r&&r.first).length} on first try)\nPart 4 Mastery check: ${res.filter(r=>r.ok).length}/5 (${Math.round(res.filter(r=>r.ok).length/5*100)}%)${m.first!=null?` · first try ${m.first}/5`:''}`}
+
+/* ---------- navigation and module table ---------- */
+function nextBtnL(k){const o=['m1','m2','m3','m4'],i=o.indexOf(k),nx=o[i+1];if(!nx)return '';return `<div class="nextbar">${DONE[k]()?'':'<span class="small muted">Finish the tasks and checkpoint to earn the ✓.</span>'}<button class="btn ${DONE[k]()?'':'ghost'}" data-nextl="${nx}">Next: ${STG[i+1][1]} ▶</button></div>`}
+function wireNextL(){$$('[data-nextl]').forEach(b=>b.onclick=()=>{show(b.dataset.nextl);scrollTo(0,0)})}
+const MODSF=()=>[['m1','Explore energy levels','2'],['m2','Create a bright-line spectrum','3'],['m3','Identify the mystery element','3'],['m4','Quick mastery check','2']];
+const MODS=MODSF();
+const LBL={m1:'1 · Explore',m2:'2 · Create',m3:'3 · Identify',m4:'4 · Check'};
+const DONE={m1:m1Done,m2:m2Done,m3:m3Done,m4:m4Done};
+const VIEWS={m1:[m1,m1w],m2:[m2,m2w],m3:[m3,m3w],m4:[m4,m4w]};
+
+window.PRINT_HOME='https://shiwnarainp.github.io/atomic-light-lesson/';
+
+/* ---------- chrome ---------- */
+const visMods=()=>MODSF();
+function refresh(){const vm=visMods();$('#rail').innerHTML=vm.map(([k,t,m])=>`<button data-go="${k}" aria-current="${S.view===k}" class="${DONE[k]()?'done':''}"><span class="n">${LBL[k]} · ${m} min${DONE[k]()?' ✓':''}</span><span class="t">${t}</span></button>`).join('');
+ const core=vm.filter(m=>m[0]!=='mx'),d=core.filter(([k])=>DONE[k]()).length;$('#progress').innerHTML=`<span class="lbl">Progress</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${core.length}" aria-valuenow="${d}" aria-label="Modules complete"><i style="width:${d/core.length*100}%"></i></div><span class="lbl">${d} of ${core.length} modules · ${S.mode===30?'30-min streamlined':'45-min plan'}</span>`}
+function show(k,keep){if(!VIEWS[k]||(k==='mx'&&S.mode!==45))k='m1';if(k!==S.view){try{speechSynthesis.cancel()}catch(e){}}const y=scrollY,ae=document.activeElement,fk=ae&&ae.getAttribute&&ae.getAttribute('data-key');S.view=k;save();$('#views').innerHTML=VIEWS[k][0]();VIEWS[k][1]();refresh();if(keep)scrollTo(0,y);if(fk){const el=document.querySelector(`#views [data-key="${CSS.escape(fk)}"]`);if(el)el.focus()}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
+ const h=e.target.closest('[data-hint]');if(h){const p=$('#h-'+h.dataset.hint);if(p){p.hidden=!p.hidden;h.setAttribute('aria-expanded',String(!p.hidden));h.textContent=p.hidden?'Show hint':'Hide hint'}return}
+ const tm=e.target.closest('[data-term]');$$('.tip').forEach(x=>x.remove());if(tm){const d=document.createElement('div');d.className='tip';d.setAttribute('role','tooltip');d.textContent=GDEF[tm.dataset.term]||'';document.body.appendChild(d);const b=tm.getBoundingClientRect();d.style.left=Math.max(8,Math.min(innerWidth-296,b.left+scrollX))+'px';d.style.top=(b.bottom+scrollY+6)+'px'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.tip').forEach(x=>x.remove());const cp=document.getElementById('calcPanel');if(cp&&!cp.hidden)calcToggle(false)}});
+$('#modeSel').value=String(S.mode);$('#modeSel').onchange=e=>{S.mode=+e.target.value;save();show(S.view)};
+$('#lvlSel').value=String(S.level);$('#lvlSel').onchange=e=>{S.level=+e.target.value;save();show(S.view,true)};
+$('#glossBtn').onclick=()=>toggleGloss($('#gloss').hidden);
+if(!('speechSynthesis' in window))$('#readBtn').hidden=true;
+let readOn=false;try{readOn=localStorage.getItem('read-aloud')==='on'}catch(e){}const readNow=()=>{try{speechSynthesis.cancel();const t=$('#views .shead .t');if(t)speechSynthesis.speak(new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g,' ')))}catch(e){}};const applyRead=()=>{const b=$('#readBtn');b.textContent='Read aloud: '+(readOn?'on':'off');b.setAttribute('aria-pressed',String(readOn));b.setAttribute('aria-label','Read aloud is '+(readOn?'on':'off')+'. When on, each module’s introduction is read aloud.')};$('#readBtn').onclick=()=>{readOn=!readOn;try{localStorage.setItem('read-aloud',readOn?'on':'off')}catch(e){}applyRead();if(readOn)readNow();else{try{speechSynthesis.cancel()}catch(e){}}};applyRead();{const _show=show;show=function(k,keep){const pv=S.view;_show(k,keep);if(readOn&&S.view!==pv)setTimeout(readNow,60)}}
+const applyMotion=()=>{document.body.classList.toggle('still',S.still);$('#motionBtn').setAttribute('aria-pressed',String(S.still));$('#motionBtn').textContent='Reduce motion: '+(S.still?'on':'off')};
+$('#motionBtn').onclick=()=>{S.still=!S.still;save();applyMotion();show(S.view,true)};
+const hostTheme=document.documentElement.getAttribute('data-theme');
+const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
+let themePref='auto';try{const tp=localStorage.getItem('theme-pref');if(THEMES.includes(tp))themePref=tp}catch(e){}
+const applyTheme=()=>{const r=document.documentElement;if(themePref==='auto'){if(hostTheme!==null)r.setAttribute('data-theme',hostTheme);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',themePref);
+  const nx=THEMES[(THEMES.indexOf(themePref)+1)%3],b=$('#themeBtn');b.textContent='Theme: '+TNAME[themePref];
+  b.setAttribute('aria-label','Color theme: '+TNAME[themePref]+(themePref==='auto'?' (follows system setting)':'')+'. Activate to switch to '+TNAME[nx]+'.')};
+$('#themeBtn').onclick=()=>{themePref=THEMES[(THEMES.indexOf(themePref)+1)%3];try{localStorage.setItem('theme-pref',themePref)}catch(e){}applyTheme()};
+applyTheme();applyMotion();show(location.hash.slice(1)||S.view);
+
+/* ---------- printable lab report (shared) ---------- */
+const PRK='chem-student-info';
+function prInfo(){try{return JSON.parse(localStorage.getItem(PRK)||'{}')||{}}catch(e){return {}}}
+function prStore(o){try{localStorage.setItem(PRK,JSON.stringify(o))}catch(e){}}
+function prOpen(){const p=document.getElementById('prPanel'),i=prInfo();p.innerHTML=`<div class="row" style="justify-content:space-between"><h3>Print</h3><button class="btn ghost sm" id="prClose">Cancel</button></div>
+ <p class="small">Fill in your information, then choose <b>Print</b>. To submit online, pick <b>Save as PDF</b> as the printer, then upload the file.</p>
+ <div class="fields"><label class="fld">Name<input id="prName" autocomplete="name" value="${esc(i.name||S.name||'')}"></label><label class="fld">Class / period<input id="prPeriod" value="${esc(i.period||'')}"></label><label class="fld">Teacher<input id="prTeacher" value="${esc(i.teacher||'')}"></label></div>
+ <label class="small"><input type="checkbox" id="prAll" ${i.all===false?'':'checked'}> Include every module page (uncheck for a one-page summary)</label>
+ <div class="row"><button class="btn" id="prGo">🖨 Print / Save as PDF</button><span class="small fb no" id="prMsg"></span></div>`;
+ p.hidden=false;document.getElementById('printBtn').setAttribute('aria-expanded','true');document.getElementById('prName').focus();
+ document.getElementById('prClose').onclick=prCloseP;document.getElementById('prGo').onclick=prGo}
+function prCloseP(){const p=document.getElementById('prPanel');p.hidden=true;document.getElementById('printBtn').setAttribute('aria-expanded','false')}
+function prBuild(o){const snap=JSON.stringify(S),vis=visMods(),L=['','Beginning','Developing','Approaching','Proficient'][S.level]||'';
+ const rows=vis.map(([k,t],i)=>`<tr><td>${typeof LBL!=='undefined'&&LBL[k]?LBL[k]:(k==='mx'?'Extension':'Module '+(i+1))}</td><td>${t}</td><td>${DONE[k]()?'✓ Complete':'Not yet'}</td></tr>`).join('');
+ const done=vis.filter(([k])=>k!=='mx'&&DONE[k]()).length,core=vis.filter(([k])=>k!=='mx').length;
+ let rep='';try{if(S.m6&&S.m6.sub&&typeof report==='function')rep=report()}catch(e){}
+ let body='';if(o.all){if(typeof printBody==='function'){try{body=printBody()}catch(e){body='<p>(Could not print the diagrams.)</p>'}}
+  else vis.forEach(([k,t],i)=>{try{body+=`<section class="pr-mod"><p class="pr-tag">${esc(document.title)} · ${k==='mx'?'Extension':'Module '+(i+1)}: ${esc(t)} · ${esc(o.name||'')}</p>${VIEWS[k][0]()}</section>`}catch(e){body+=`<section class="pr-mod"><p>(Could not print ${esc(t)}.)</p></section>`}})}
+ S=JSON.parse(snap);
+ const d=new Date(),date=d.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="pr-cover"><p class="pr-tag">Regents Chemistry</p><h1>${esc(document.title)}: Lab Report</h1>
+ <table class="pr-info"><tr><th>Name</th><td>${esc(o.name)||'&nbsp;'}</td><th>Class / period</th><td>${esc(o.period)||'&nbsp;'}</td></tr><tr><th>Date</th><td>${date}</td><th>Teacher</th><td>${esc(o.teacher)||'&nbsp;'}</td></tr></table>
+ <p><b>Modules complete:</b> ${done} of ${core} · Level: ${L} · ${S.mode===30?'30-minute':'full-length'} plan</p>
+ <table class="pr-status"><thead><tr><th>#</th><th>Module</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+ <h2>Assessment results</h2>${rep?`<pre class="pr-rep">${esc(rep)}</pre>`:'<p>The final assessment has not been submitted yet.</p>'}
+ <p class="pr-sign">Student signature: ______________________________</p></div>${body}`}
+function prGo(){const name=document.getElementById('prName').value.trim(),period=document.getElementById('prPeriod').value.trim(),teacher=document.getElementById('prTeacher').value.trim(),all=document.getElementById('prAll').checked;
+ if(!name){document.getElementById('prMsg').textContent='Please enter your name first.';document.getElementById('prName').focus();return}
+ prStore({name,period,teacher,all});S.name=name;save();
+ let out=document.getElementById('printReport');if(!out){out=document.createElement('div');out.id='printReport';document.body.appendChild(out)}
+ out.innerHTML=prBuild({name,period,teacher,all});show(S.view,true);
+ const root=document.documentElement,prevTheme=root.getAttribute('data-theme');root.setAttribute('data-theme','light');document.body.classList.add('printing');
+ const done=()=>{document.body.classList.remove('printing');if(prevTheme===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prevTheme);window.removeEventListener('afterprint',done)};
+ window.addEventListener('afterprint',done);prCloseP();setTimeout(()=>{let opened=false;const bp=()=>{opened=true};window.addEventListener('beforeprint',bp);const t0=Date.now();let err=false;try{window.print()}catch(e){err=true}const el=Date.now()-t0;setTimeout(()=>{window.removeEventListener('beforeprint',bp);if(err||(!opened&&el<250)){done();prBlocked()}else if(!window.matchMedia||!matchMedia('print').matches)done()},500)},60)}
+function prBlocked(){let n=document.getElementById('prBlocked');if(!n){n=document.createElement('div');n.id='prBlocked';n.setAttribute('role','alert');n.className='prblocked';document.body.appendChild(n)}const home=window.PRINT_HOME||'';n.innerHTML=`<b>Printing is blocked in this window.</b> This page is open inside a preview frame that doesn’t allow printing. ${home?`Open the lab on its website: <a href="${home}" target="_blank" rel="noopener">${home}</a>, then press <b>PRINT</b> again.`:'Open the lab from its website link (the one your teacher shared), then press <b>PRINT</b> again.'} Your work is saved in this browser.<button type="button" class="btn ghost sm" id="prBlockedX" aria-label="Close message">✕</button>`;n.hidden=false;document.getElementById('prBlockedX').onclick=()=>{n.hidden=true}}
+document.getElementById('printBtn').onclick=()=>{const p=document.getElementById('prPanel');if(p.hidden)prOpen();else prCloseP()};
+})();
+</script>
+
+</body>
+</html>
